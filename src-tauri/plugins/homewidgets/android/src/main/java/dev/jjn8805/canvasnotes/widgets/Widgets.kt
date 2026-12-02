@@ -12,7 +12,9 @@ import android.os.Build
 object Widgets {
     fun ids(c: Context, cls: Class<*>): IntArray = AppWidgetManager.getInstance(c).getAppWidgetIds(ComponentName(c, cls))
 
-    fun refreshAll(c: Context) {
+    fun refreshAll(context: Context) {
+        // The application's context, never an activity's: asking the list to reload binds a service, and an activity that closes right away would leak it.
+        val c = context.applicationContext
         val m = AppWidgetManager.getInstance(c)
         for (id in ids(c, ListWidget::class.java)) ListWidget.draw(c, m, id)
         m.notifyAppWidgetViewDataChanged(ids(c, ListWidget::class.java), R.id.cnw_list)
@@ -36,11 +38,12 @@ object Widgets {
     fun choose(c: Context, widget: Int) =
         activity(c, Intent(c, ChooseActivity::class.java).putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widget), "choose/$widget")
 
-    /** The list's rows fill in this one, so it must be mutable; it is explicit, so nothing else can receive it. */
+    /** What a row tap starts. The row fills in `ref` and `done`, so this must be mutable; it names this app's own activity, so nothing else can receive it. */
     fun rowTemplate(c: Context, widget: Int): PendingIntent {
-        val i = Intent(c, ListWidget::class.java).setAction(ListWidget.TOGGLE)
-        i.data = Uri.parse("cnwidget://row/$widget")
+        val i = Intent(c, ToggleActivity::class.java)
+        i.data = Uri.parse("cnwidget://toggle/$widget")
+        i.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_NO_ANIMATION or Intent.FLAG_ACTIVITY_NO_HISTORY
         val flags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= 31) PendingIntent.FLAG_MUTABLE else 0)
-        return PendingIntent.getBroadcast(c, 0, i, flags)
+        return PendingIntent.getActivity(c, 0, i, flags)
     }
 }

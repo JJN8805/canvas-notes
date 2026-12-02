@@ -22,6 +22,7 @@
             <intent-filter><action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" /></intent-filter>
         </activity>
         <activity android:name=".InputActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@style/CnWidgetDialog" android:windowSoftInputMode="stateVisible|adjustResize" />
+        <activity android:name=".ToggleActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:noHistory="true" android:theme="@style/CnTrampoline" />
         <activity android:name=".OpenActivity" android:exported="false" android:excludeFromRecents="true" android:taskAffinity="" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
     </application>
 </manifest>

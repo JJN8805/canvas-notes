@@ -111,7 +111,10 @@ const canvasBox = () => page.locator('.tree3d-canvas').boundingBox();
 await openGraph();
 await page.waitForTimeout(1200);
 let sc = await screen();
-check('one view: a Network / Hierarchy switch, the settings panel and the list of notes beside the picture', (await page.locator('.graph-tabs button[aria-pressed="true"]').innerText()) === 'Network' && (await page.locator('.graph-panel').count()) === 1 && (await page.locator('.tl-row').count()) >= 14);
+check('the settings panel starts closed, so the picture and the list come first', (await page.locator('.graph-panel').count()) === 0);
+await page.locator('button.btn.small[aria-pressed]:has-text("Settings")').click();
+await page.waitForSelector('.graph-panel');
+check('one view: a Network / Hierarchy switch, the settings panel (opened) and the list of notes beside the picture', (await page.locator('.graph-tabs button[aria-pressed="true"]').innerText()) === 'Network' && (await page.locator('.graph-panel').count()) === 1 && (await page.locator('.tl-row').count()) >= 14);
 check('it opens as a network that holds the library, its groups and every page and card', sc.layout === 'network' && ['Library', 'Work', 'Plans', 'Home', 'Cards', 'Alpha', 'Beta', 'Gamma', 'Delta', 'Epsilon', 'Loose page', 'Orphan one', 'Orphan two', 'A card'].every((l) => sc.nodes.some((n) => n.label === l)), (await labels()).join(','));
 check('grey lines join each to what it belongs to, and links join pages: text, box and the card’s', sc.hierarchyLines >= 12 && sc.edges.length === 4, `${sc.hierarchyLines} lines, ${sc.edges.length} links`);
 

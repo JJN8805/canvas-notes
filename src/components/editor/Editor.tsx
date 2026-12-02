@@ -3,6 +3,7 @@ import { openJournal } from '../../store/journal';
 import { addCardBox, createCard } from '../../store/cards';
 import { openCard } from '../../store/cardView';
 import { cardLabel } from '../../lib/cards';
+import { usePhone } from '../ui/usePhone';
 import type { MenuItem } from '../../store/ui';
 import { openAddonPanel, pageAppView, useAddons } from '../../addons/store';
 import { pageApp } from '../../lib/office/app';
@@ -238,12 +239,64 @@ function EditorHeader({ pageId, compact = false }: { pageId: string; compact?: b
   const wsCount = useWorkspaceList().length;
   const addons = useAddons((s) => s.loaded);
   const openAddon = useAddons((s) => s.panel);
+  const phone = usePhone();
 
   useEffect(() => {
     if (!compact && !title && !blockCount) titleRef.current?.focus();
     // only on open
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  const saveTemplate = async () => {
+    const name = await ask({ title: 'Save as template', initial: title, okLabel: 'Save template', placeholder: 'Template name', text: 'New pages made from it are independent copies.' });
+    if (name !== null && saveAsTemplate(pageId, name)) toast(`Saved template “${name.trim() || title || 'Untitled template'}”`);
+  };
+  const sizeItems = (): MenuItem[] => {
+    const landscape = !!sheet && sheet.w > sheet.h;
+    return [
+      { heading: 'Page size' },
+      { label: 'Portrait page', check: !!sheet && !landscape, action: () => setPageSize(pageId, 'portrait') },
+      { label: 'Landscape page', check: landscape, action: () => setPageSize(pageId, 'landscape') },
+      { label: 'Infinite page', check: !sheet, action: () => setPageSize(pageId, 'infinite') },
+      ...(sheet
+        ? [
+            { separator: true as const },
+            { label: 'Add room below', action: () => growPage(pageId, 'down') },
+            { label: 'Add room to the right', action: () => growPage(pageId, 'right') },
+          ]
+        : []),
+      { separator: true as const },
+      { label: 'Tidy layout…', action: () => openTidy(pageId) },
+      ...(liveDrawing(useNotes.getState().pages[pageId]?.drawing)
+        ? [
+            { separator: true as const },
+            { heading: 'Drawing' },
+            { label: 'In front of the boxes', check: !useNotes.getState().pages[pageId]?.drawing?.behind, action: () => setDrawingBehind(pageId, false) },
+            { label: 'Behind all the boxes', check: !!useNotes.getState().pages[pageId]?.drawing?.behind, action: () => setDrawingBehind(pageId, true) },
+          ]
+        : []),
+    ];
+  };
+  const archiveNow = () => {
+    if (archived) restorePage(pageId);
+    else if (archivePage(pageId)) navigate({ name: 'library' });
+  };
+  const wsItems = (): MenuItem[] => workspaceMoveItems([pageId], () => navigate({ name: 'library' })).slice(0, -1);
+  const canSize = app !== 'doc' && app !== 'sheet' && app !== 'script'; // free-canvas pages and slides: a script, document or sheet has no canvas to size or see in 3D
+  const canSpace = canSize && spaceOn;
+  const showTemplate = !template && !compact && templatesOn;
+  const showWs = wsOn && wsCount > 1 && canArch && !template;
+  const showArchive = archiveOn && canArch && !template;
+  /** The laptop's "⋯ Page" menu: the things you do now and then, so the header keeps only what you reach for often. */
+  const pageMenu = (anchor: HTMLElement) =>
+    openMenu(anchor, [
+      ...(showTemplate ? [{ label: 'Save as template…', icon: 'template' as const, action: () => void saveTemplate() }] : []),
+      ...(canSpace ? [{ label: '3D view', icon: 'graph' as const, action: () => openNav('space') }] : []),
+      ...(canSize ? [{ separator: true as const }, ...sizeItems()] : []),
+      ...(showWs ? [{ separator: true as const }, ...wsItems()] : []),
+      ...(showArchive ? [{ separator: true as const }, { label: archived ? 'Restore from the Archive' : 'Archive page', icon: 'archive' as const, action: archiveNow }] : []),
+    ].filter((item, i, all) => !('separator' in item) || (i > 0 && i < all.length - 1)));
+  const pageMenuHasItems = showTemplate || canSpace || canSize || showWs || showArchive;
 
   return (
     <header className={'ed-head' + (compact ? ' compact' : '') + (more ? ' more' : '')}>
@@ -320,7 +373,7 @@ function EditorHeader({ pageId, compact = false }: { pageId: string; compact?: b
       )}
       {tagsOn && <TagEditor pageId={pageId} />}
       {linksOn && <Backlinks pageId={pageId} />}
-      {templatesOn && (
+      {phone && templatesOn && (
       <button
         className="btn ed-template"
         aria-label="Save as template"
@@ -343,13 +396,13 @@ function EditorHeader({ pageId, compact = false }: { pageId: string; compact?: b
         <span className="ed-lbl">Outline</span>
       </button>
       )}
-      {app !== 'doc' && app !== 'sheet' && spaceOn && (
+      {phone && app !== 'doc' && app !== 'sheet' && app !== 'script' && spaceOn && (
       <button className="btn ed-space" aria-label="3D view" title="See this page's boxes in 3D: place them nearer or further away" onClick={() => openNav('space')}>
         <Icon name="graph" size={16} />
         <span className="ed-lbl">3D</span>
       </button>
       )}
-      {app !== 'doc' && app !== 'sheet' && (
+      {phone && app !== 'doc' && app !== 'sheet' && app !== 'script' && (
       <button
         className="btn ed-size"
         aria-label="Page size and layout"
@@ -410,7 +463,7 @@ function EditorHeader({ pageId, compact = false }: { pageId: string; compact?: b
           </button>
         </>
       )}
-      {wsOn && wsCount > 1 && canArch && !template && (
+      {phone && wsOn && wsCount > 1 && canArch && !template && (
         <button
           className="btn ed-archive ed-ws"
           aria-label="Move or copy this page to another workspace"
@@ -421,7 +474,7 @@ function EditorHeader({ pageId, compact = false }: { pageId: string; compact?: b
           <span className="ed-lbl">Workspace</span>
         </button>
       )}
-      {archiveOn && canArch && !template && (
+      {phone && archiveOn && canArch && !template && (
         <button
           className="btn ed-archive"
           aria-label={archived ? 'Restore this page from the Archive' : 'Archive this page'}
@@ -445,6 +498,11 @@ function EditorHeader({ pageId, compact = false }: { pageId: string; compact?: b
         <Icon name="export" size={16} />
         <span className="ed-lbl">Export</span>
       </button>
+      )}
+      {!phone && pageMenuHasItems && (
+        <button className="icon-btn ed-pagemenu" aria-haspopup="menu" aria-label="More for this page: template, 3D, size, workspace, archive" title="More for this page" onClick={(e) => pageMenu(e.currentTarget)}>
+          <Icon name="more" size={20} />
+        </button>
       )}
       <SaveStatus />
     </header>

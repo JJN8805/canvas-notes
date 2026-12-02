@@ -81,19 +81,19 @@ const pageId = (await page.evaluate(() => location.hash)).split('/').pop();
   if (!(await inside())) problems.push('sheet: a dragged box ended up outside the sheet');
   await shot('finite-page-dragged-to-edge');
   // switch to infinite: no sheet, then back: the sheet holds every box
-  await page.click('.ed-size');
+  await page.click('.ed-pagemenu');
   await shot('page-size-menu');
   await page.click('.menu :text("Infinite page")');
   await page.waitForFunction(() => !document.querySelector('.sheet'));
   await shot('infinite-page');
-  await page.click('.ed-size');
+  await page.click('.ed-pagemenu');
   await page.click('.menu :text("Landscape page")');
   await page.waitForSelector('.sheet');
   if (!(await inside())) problems.push('sheet: making a page finite should leave every box inside it');
   const lb = await page.locator('.sheet').boundingBox();
   if (!(lb.width > lb.height)) problems.push('sheet: landscape should be wider than tall');
   await shot('finite-landscape');
-  await page.click('.ed-size');
+  await page.click('.ed-pagemenu');
   await page.click('.menu :text("Portrait page")');
   await page.waitForFunction(() => { const s = document.querySelector('.sheet'); return s && s.getBoundingClientRect().height > s.getBoundingClientRect().width; });
 }
@@ -284,7 +284,7 @@ await page.waitForSelector('.book', { timeout: 5000 }).catch(() => problems.push
 // and the quick switcher finds a day
 await page.keyboard.press('Control+k');
 await page.waitForSelector('.palette');
-await page.keyboard.type('Nov');
+await page.keyboard.type(new Date().toLocaleDateString('en-GB', { month: 'short' }));
 if (!(await page.locator('.palette >> text=Journal').count())) problems.push('the quick switcher should list days of the journal, marked "Journal"');
 await page.keyboard.press('Escape');
 await page.click('.sidebar .nav-item:has-text("All pages")');
@@ -557,10 +557,11 @@ await page.goto(URL + '#/');
 await page.waitForSelector('.sidebar');
 await page.click('.sidebar >> text=All pages');
 await page.waitForTimeout(300);
-await page.locator('.card:has(.card-title)').first().click().catch(() => {});
-await page.waitForSelector('.ed-space', { timeout: 5000 }).catch(() => problems.push('a page should have a 3D button'));
-if (await page.locator('.ed-space').count()) {
-  await page.click('.ed-space');
+await page.locator('.card:has(.card-title:text-is("Canvas basics"))').first().click().catch(() => {});
+await page.waitForSelector('.ed-pagemenu', { timeout: 5000 }).catch(() => problems.push('a page should have a ⋯ menu with 3D view'));
+if (await page.locator('.ed-pagemenu').count()) {
+  await page.click('.ed-pagemenu');
+  await page.click('.menu-item:has-text("3D view")');
   await page.waitForSelector('.spaceview .tree3d-canvas');
   await page.waitForTimeout(500);
   await page.waitForTimeout(400); // boxes already layer by how the page stacks them

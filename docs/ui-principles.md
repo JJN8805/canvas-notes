@@ -52,6 +52,7 @@ so the rules below lean on well-established usability findings and use the app r
   on a phone. The New menu is the same list on both; the sidebar's New button is hidden on a phone, where the middle tab does
   the same job.
 - **The library toolbar reads in the order you use it** (laptop): search, Sort, a divider, Select, then the main action as a split button (New page, with an arrow for the whole New menu). Sync is a status, not a task, so it lives in the sidebar's footer with its dot. The toolbar is sticky and `/` jumps to search.
+- **The page header shows few things, in words.** Outline, History and Export keep their labels; save as template, 3D view, page size and tidy, move to a workspace and archive are under one ⋯ menu. A row of seven unlabelled icons made people guess. The graph and other dense screens start with their advanced settings closed.
 - **Two groups in the page header**: what the page *is* (group, tags, links) then what to *do* with it (outline, 3D,
   history, export), divided by a thin rule on a laptop.
 - **Every shortcut has a touch way and every icon-only button has a label** (`aria-label` and `title`).

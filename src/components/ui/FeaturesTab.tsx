@@ -4,7 +4,7 @@ import { applyProfile, setFeature, useFeatures } from '../../store/features';
 import { getStorage } from '../../store/notes';
 import { Section, Switch } from './SettingsParts';
 
-const SECTIONS = ['Workspace', 'Pages', 'Tools', 'Devices'] as const;
+const SECTIONS = ['Studio', 'Pages', 'Tools', 'Devices'] as const;
 
 /**
  * Settings → Features: choose what this copy of the app shows. A ready-made set (for example Word, Excel and PowerPoint only) or any mix.
@@ -44,7 +44,7 @@ export function FeaturesTab() {
               </div>
             );
           })}
-          {section === 'Workspace' && !workspace && <p className="ai-note">Documents, spreadsheets and presentations need the Workspace add-on (Settings → Add-ons).</p>}
+          {section === 'Studio' && !workspace && <p className="ai-note">Documents, spreadsheets, presentations and scripts need the Workspace add-on (Settings → Add-ons).</p>}
         </Section>
       ))}
     </>

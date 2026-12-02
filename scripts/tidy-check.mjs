@@ -64,7 +64,7 @@ check('and they overlap, to begin with', overlapCount(before) > 0, JSON.stringif
 await page.screenshot({ path: join(OUT, '1-messy.png') });
 
 // the menu entry opens the proposal
-await page.click('.ed-size');
+await page.click('.ed-pagemenu');
 await page.click('.menu :text("Tidy layout…")');
 await page.waitForSelector('.dialog.tidy');
 const dlg = await page.locator('.dialog.tidy').innerText();
@@ -89,7 +89,7 @@ await page.waitForFunction(() => !document.querySelector('.dialog.tidy'));
 check('Escape closes the proposal and changes nothing', JSON.stringify(await rects()) === JSON.stringify(before));
 
 // Apply
-await page.click('.ed-size');
+await page.click('.ed-pagemenu');
 await page.click('.menu :text("Tidy layout…")');
 await page.waitForSelector('.dialog.tidy');
 await page.click('.dialog.tidy button:has-text("Apply")');
@@ -110,7 +110,7 @@ check('one undo puts every box back where it was', JSON.stringify(await rects())
 // a tidy page says so
 await page.keyboard.press('Control+Shift+z');
 await page.waitForTimeout(300);
-await page.click('.ed-size');
+await page.click('.ed-pagemenu');
 await page.click('.menu :text("Tidy layout…")');
 await page.waitForSelector('.dialog.tidy');
 check('a page that is already tidy says so', /already tidy/.test(await page.locator('.dialog.tidy').innerText()) && (await page.locator('.dialog.tidy button:has-text("Apply")').count()) === 0);

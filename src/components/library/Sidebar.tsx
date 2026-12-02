@@ -10,7 +10,7 @@ import { toast } from '../../store/ui';
 import { tagSummaries } from '../../lib/browse';
 import { Icon, type IconName } from '../ui/Icon';
 import { SyncButton } from '../sync/SyncPanel';
-import { PAGE_MIME, openNewPage } from './shared';
+import { COARSE, PAGE_MIME, openNewPage } from './shared';
 import { createCount, openCreateMenu } from './createMenu';
 import { addonScreens, askHandler, useAddons } from '../../addons/store';
 import { journalEntries } from '../../lib/journal';
@@ -128,6 +128,7 @@ export function Sidebar({ pages, groups, filter }: { pages: Page[]; groups: Grou
         />
       </div>
 
+      <div className="side-bottom">
       {syncOn && (
         <div className="side-sync">
           <SyncButton />
@@ -138,10 +139,11 @@ export function Sidebar({ pages, groups, filter }: { pages: Page[]; groups: Grou
         Settings
       </button>
       <div className="side-foot" title={storageLocation}>
-        {storageKind === 'desktop' ? `Stored on this computer in ${storageLocation}` : 'Development mode: stored in this browser only.'}
+        {storageKind === 'desktop' ? `Stored on this ${COARSE ? 'phone' : 'computer'} in ${storageLocation}` : 'Development mode: stored in this browser only.'}
         <div className="side-ver">
           {APP_NAME} {buildInfo().version}
         </div>
+      </div>
       </div>
     </nav>
   );

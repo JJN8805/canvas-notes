@@ -56,8 +56,10 @@ await page.waitForTimeout(800);
 
 const count = () => page.locator('.card:not(.archived)').count();
 /* ---- from the page's header ---- */
-check('the page header has an Archive button', (await page.locator('.ed-archive').count()) === 1);
-await page.click('.ed-archive');
+check('the page header has a ⋯ menu with Archive page', (await page.locator('.ed-pagemenu').count()) === 1);
+await page.click('.ed-pagemenu');
+check('and it offers Archive page', (await page.locator('.menu-item:has-text("Archive page")').count()) === 1);
+await page.click('.menu-item:has-text("Archive page")');
 await page.waitForSelector('.sidebar');
 check('archiving a page from its header goes back to the library', true);
 await page.waitForTimeout(400);
@@ -78,7 +80,9 @@ check('the Archive screen lists it with Restore, Open and Delete', (await page.l
 await page.screenshot({ path: join(OUT, 'archive.png') });
 await page.click('.card.archived:has-text("Plan") button:has-text("Open")');
 await page.waitForSelector('.world');
-check('an archived page opens, and its header offers Restore', /Restore/.test(await page.locator('.ed-archive').getAttribute('aria-label')));
+await page.click('.ed-pagemenu');
+check('an archived page opens, and its ⋯ menu offers Restore', (await page.locator('.menu-item:has-text("Restore from the Archive")').count()) === 1);
+await page.keyboard.press('Escape');
 await page.evaluate(() => (location.hash = '#/'));
 await page.waitForSelector('.sidebar');
 await page.click('.nav-item:has-text("Archive")');

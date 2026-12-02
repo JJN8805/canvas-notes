@@ -82,7 +82,9 @@ function Inner({ pageId, blockId }: { pageId: string; blockId: string }) {
         }}
       >
         <h2>Links</h2>
-        <p>From {isCard(owner) ? 'the card' : 'a box on'} “{owned}” ({boxLabel(block)}). A link can lead to a page, a card, or one box or frame on one.</p>
+        <p>
+          Link {isCard(owner) ? <>the card “{owned}”</> : <>this box ({boxLabel(block)}), on “{owned}”,</>} to something: a whole page or card, or one box on it.
+        </p>
         {existing.length > 0 && (
           <ul className="ld-list" aria-label="Current links">
             {existing.map((l) => {
@@ -140,7 +142,7 @@ function Inner({ pageId, blockId }: { pageId: string; blockId: string }) {
               ref={searchRef}
               className="field"
               type="search"
-              placeholder="Search pages and cards to link to"
+              placeholder="Search pages and cards. Click one to link it, or “A box…” to pick a box"
               aria-label="Search pages and cards"
               value={query}
               onChange={(e) => setQuery(e.target.value)}

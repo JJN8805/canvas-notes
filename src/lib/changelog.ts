@@ -9,6 +9,48 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '0.5.4',
+    date: '2026-12-02',
+    title: 'Home screen widgets, checked on a real phone',
+    items: [
+      'Tapping a to-do on the widget now works even after the app was cleared from recent apps (some phones then block widget taps); it opens an invisible helper instead.',
+      'The widgets show a real preview in the phone’s widget picker, and Settings → General explains what to do if the “Add” button does nothing (long-press the home screen → Widgets, or allow Canvas Notes to add home screen shortcuts).',
+      'The sidebar footer says “this phone” on a phone.',
+    ],
+  },
+  {
+    version: '0.5.3',
+    date: '2026-12-02',
+    title: 'Clearer links and widget windows',
+    items: [
+      'The Links dialog says what it is doing (“Link this box … to something”), names the box by its first line, and tells you what a click on a row and “A box…” each do.',
+      'A desktop widget window’s “Open in Canvas Notes” button has its own picture (it looked like Export), and a page shown in a widget no longer has the corner map over it.',
+    ],
+  },
+  {
+    version: '0.5.2',
+    date: '2026-12-02',
+    title: 'Fewer rough edges',
+    items: [
+      'A script page no longer offers 3D view or page size (they are for canvas pages and showed the raw Fountain text).',
+      'On a laptop, Sync and Settings stay pinned at the bottom of the sidebar however long the list is, and on a short screen the Recent list shows fewer pages.',
+      'History and the other dialogs opened from the page header have ordinary buttons again; “Done” while drawing no longer covers Excalidraw’s library button; the save status stays at the right of the header.',
+      'A new check, scripts/dialogs-check.mjs, opens every laptop dialog and menu and takes a picture of each.',
+    ],
+  },
+  {
+    version: '0.5.1',
+    date: '2026-12-02',
+    title: 'A clearer page header and a calmer graph',
+    items: [
+      'On a laptop the page header keeps Outline, History and Export with their words, and the less-used actions (save as template, 3D view, page size and tidy, move to another workspace, archive) are under one ⋯ menu instead of five unlabelled icons. A phone keeps its own panel.',
+      'The graph view opens with the picture and the list of notes first; its settings panel is a click away (Settings).',
+      'In a spreadsheet the toolbar buttons are “Open CSV” and “Save CSV”, so they are not mistaken for the page’s Export.',
+      'The script screen puts the cursor in the last line when it opens, so the element buttons are usable at once.',
+      'The group page’s breadcrumb is no longer hidden, and Settings → Features now says Studio and mentions scripts.',
+    ],
+  },
+  {
     version: '0.5.0',
     date: '2026-11-26',
     title: 'Home screen widgets on Android',

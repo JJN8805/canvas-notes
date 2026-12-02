@@ -28,6 +28,7 @@ export function HomeWidgetsSection() {
           </button>
         ))}
       </div>
+      <p className="hw-tip">If a button does nothing, long-press an empty spot on your home screen, choose Widgets, then Canvas Notes. Some phones also ask you to allow Canvas Notes to add home screen shortcuts (in the phone's app permissions).</p>
     </section>
   );
 }

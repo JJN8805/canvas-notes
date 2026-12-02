@@ -216,6 +216,7 @@ const PATHS = {
       <rect x="9" y="9" width="6" height="5" rx="1" />
     </>
   ),
+  open: <path d="M8 4H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1v-3M11 4h5v5M16 4l-7 7" />,
   scissors: (
     <>
       <circle cx="5.5" cy="14.5" r="2" />

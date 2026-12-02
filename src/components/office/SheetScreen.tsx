@@ -198,8 +198,8 @@ function Sheet({ pageId, rowsRaw, fmt, colW, freeze }: { pageId: string; rowsRaw
         {btn('Sort Z to A by this column', 'Z→A', () => sortBy('desc'))}
         {btn(freeze ? 'Unfreeze the top row' : 'Freeze the top row', 'Freeze', () => setFreeze(pageId, freeze ? 0 : 1), freeze > 0)}
         <span className="sep" />
-        {btn('Open a CSV file', 'Import', () => fileRef.current?.click())}
-        {btn('Save as CSV', 'Export', exportCsv)}
+        {btn('Open a CSV file', 'Open CSV', () => fileRef.current?.click())}
+        {btn('Save as CSV', 'Save CSV', exportCsv)}
         <input ref={fileRef} type="file" accept=".csv,.tsv,.txt,text/csv" hidden onChange={(e) => void importCsv(e.target.files?.[0])} />
       </div>
       <div className="sheet-bar">

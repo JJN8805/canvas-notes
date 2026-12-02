@@ -6,8 +6,7 @@ const KEY = 'ui.graph';
 function load(): GraphPrefs {
   try {
     const saved = localStorage.getItem(KEY);
-    // On a phone the settings strip would cover the picture, so it starts closed (the Settings button opens it).
-    if (saved === null && typeof window !== 'undefined' && window.innerWidth <= 760) return { ...cleanGraphPrefs(null), panelOpen: false };
+    // The settings panel starts closed everywhere (the Settings button opens it): the picture and the list come first.
     return cleanGraphPrefs(JSON.parse(saved ?? 'null'));
   } catch {
     return cleanGraphPrefs(null); // private window, blocked storage: the defaults

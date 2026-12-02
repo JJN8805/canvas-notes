@@ -106,6 +106,8 @@ const screen = () => page.evaluate(() => document.querySelector('.tree3d-canvas'
 let sc = await screen();
 check('graph has both pages and a box-link line', sc.nodes.filter((n) => n.kind === 'page').length >= 2 && sc.edges.filter((e) => e.kind === 'box').length === 1, JSON.stringify(sc.edges));
 await page.screenshot({ path: join(OUT, 'graph.png') });
+await page.locator('button.btn.small[aria-pressed]:has-text("Settings")').click(); // the graph's settings start closed
+await page.waitForSelector('.graph-panel');
 await page.uncheck('.graph-panel >> text=Box links');
 await page.waitForTimeout(300);
 check('turning box links off removes the line', (await screen()).edges.length === 0);

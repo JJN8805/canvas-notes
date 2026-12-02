@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/cnw_background" android:padding="12dp">
+    <TextView android:layout_width="match_parent" android:layout_height="40dp" android:gravity="center_vertical" android:text="Trip plan" android:textColor="@color/cnw_ink" android:textSize="16sp" android:textStyle="bold" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Flights booked for March.\nHotel near the station.\nPack: passport, charger, rain jacket." android:textColor="@color/cnw_ink" android:textSize="14sp" />
+</LinearLayout>

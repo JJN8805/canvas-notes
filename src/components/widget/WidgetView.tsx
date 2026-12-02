@@ -60,7 +60,7 @@ export function WidgetView({ pageId, blockId }: { pageId: string; blockId: strin
         </button>
         {!gone && (
           <button className="widget-btn" aria-label="Open in Canvas Notes" title="Open in Canvas Notes" onClick={() => void requestOpenPage(pageId)}>
-            <Icon name="export" size={14} />
+            <Icon name="open" size={14} />
           </button>
         )}
         <button className="widget-btn" aria-label="Remove from desktop" title="Remove from desktop" onClick={() => void unpinWidget(id)}>

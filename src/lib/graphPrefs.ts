@@ -27,7 +27,7 @@ export interface GraphPrefs {
 
 export const DEFAULT_GRAPH_PREFS: GraphPrefs = {
   layout: 'network', hierarchy: true, cards: true, boxes: true, text: true, tags: false, orphans: true, arrows: true, colorByGroup: true,
-  labelZoom: 0.7, nodeScale: 1, linkWidth: 1, forces: DEFAULT_FORCES, headings: false, showLinks: true, autoRotate: false, panelOpen: true,
+  labelZoom: 0.7, nodeScale: 1, linkWidth: 1, forces: DEFAULT_FORCES, headings: false, showLinks: true, autoRotate: false, panelOpen: false,
 };
 
 const bool = (v: unknown, d: boolean) => (typeof v === 'boolean' ? v : d);

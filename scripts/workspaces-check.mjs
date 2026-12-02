@@ -138,8 +138,8 @@ check('Ctrl+Alt+2 opens the next workspace', /Content creator/.test(await page.l
 /* ---- the page header can move the page ---- */
 await page.click('.card:has-text("Video script")');
 await page.waitForSelector('.world');
-check('an open page has a Workspace button in its header', (await page.locator('.ed-ws').count()) === 1);
-await page.click('.ed-ws');
+check('an open page has a ⋯ menu in its header', (await page.locator('.ed-pagemenu').count()) === 1);
+await page.click('.ed-pagemenu');
 check('it offers Move to Main', (await page.locator('.menu-item:has-text("Move to Main")').count()) === 1);
 await page.click('.menu-item:has-text("Move to Main")');
 await page.waitForSelector('.sidebar');

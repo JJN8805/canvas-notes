@@ -74,8 +74,9 @@ const openSpace = async (keepView = false) => {
 const pageBox = (id) => page.evaluate((id) => { const el = [...document.querySelectorAll('.world .block')].find((b) => b.textContent.includes(id)); const r = el?.getBoundingClientRect(); return r ? [Math.round(r.x), Math.round(r.y)].join(',') : null; }, id);
 
 const startedAt = await pageBox('Background reading');
-check('the page has a 3D button in its header', (await page.locator('.ed-space').count()) === 1);
-await page.click('.ed-space');
+check('the page header has a ⋯ menu with 3D view', (await page.locator('.ed-pagemenu').count()) === 1);
+await page.click('.ed-pagemenu');
+await page.click('.menu-item:has-text("3D view")');
 await page.waitForSelector('.spaceview .tree3d-canvas');
 await page.waitForTimeout(600);
 check('it opens a 3D view with a box for every box on the page', (await screen()).boxes.length === 5, String((await screen()).boxes.length));

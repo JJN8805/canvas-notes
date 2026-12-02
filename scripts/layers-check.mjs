@@ -124,7 +124,7 @@ await page.waitForTimeout(250);
 check('Ctrl+Shift+] brings it to the front', (await stack()).filter((x) => x !== 'ink').at(-1) === ids[0]);
 
 // the page menu: the whole drawing behind all the boxes
-await page.click('.ed-size');
+await page.click('.ed-pagemenu');
 const pm = await page.locator('.menu').innerText();
 check('the page menu has a Drawing section with in front / behind', /Drawing/.test(pm) && /In front of the boxes/.test(pm) && /Behind all the boxes/.test(pm), pm);
 await page.click('.menu :text("Behind all the boxes")');

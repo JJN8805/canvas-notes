@@ -53,7 +53,17 @@ export function ScriptScreen({ pageId }: { pageId: string }) {
   const [tab, setTab] = useState<NavTab>('scenes');
   const [navOpen, setNavOpen] = useState(() => !(typeof window !== 'undefined' && window.matchMedia?.('(max-width: 760px)').matches));
   const refs = useRef(new Map<number, HTMLTextAreaElement>());
+  const opened = useRef(false);
   const pending = useRef<{ id: number; pos: number | 'end' } | null>(null);
+
+  // On a laptop the cursor starts in the last line, so the element buttons are live from the first moment (a phone would pop its keyboard up).
+  useEffect(() => {
+    if (opened.current || window.matchMedia?.('(pointer: coarse)').matches) return;
+    opened.current = true;
+    const last = stateRef.current.rows[stateRef.current.rows.length - 1];
+    if (last) pending.current = { id: last.id, pos: 'end' };
+    setState((s) => ({ ...s }));
+  }, []);
 
   // A change that did not come from this screen (undo, sync, another window) replaces what is shown.
   useEffect(() => {

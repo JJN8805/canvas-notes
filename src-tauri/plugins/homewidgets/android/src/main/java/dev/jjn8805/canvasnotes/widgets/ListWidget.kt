@@ -19,17 +19,7 @@ class ListWidget : AppWidgetProvider() {
         for (id in ids) Store.forget(c, id)
     }
 
-    override fun onReceive(c: Context, intent: Intent) {
-        if (intent.action == TOGGLE) {
-            val ref = intent.getStringExtra("ref") ?: return
-            Store.toggle(c, ref, intent.getBooleanExtra("done", false))
-            Widgets.refreshAll(c)
-        } else super.onReceive(c, intent)
-    }
-
     companion object {
-        const val TOGGLE = "dev.jjn8805.canvasnotes.widgets.TOGGLE"
-
         fun draw(c: Context, m: AppWidgetManager, id: Int) {
             val chosen = Store.chosen(c, id) ?: "today"
             val list = Store.list(c, chosen)

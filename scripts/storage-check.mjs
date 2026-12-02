@@ -65,7 +65,7 @@ check('older data planted: three copies of a picture and two full-copy versions'
 errors.length = 0; // (visiting a bare image URL above makes the browser ask for a favicon: not the app's doing)
 await page.goto(URL);
 await page.waitForSelector('.sidebar');
-await page.waitForTimeout(2500); // the background tidy-up
+await page.waitForTimeout(22000); // the background tidy-up (the app waits 20 s of quiet before it starts)
 const imgs = await all('images');
 const blobs = await all('blobs');
 check('after the app starts, the three copies of the picture are one stored file', imgs.length === 3 && blobs.length === 1 && imgs.every((r) => r.hash && !r.blob), JSON.stringify({ images: imgs.length, blobs: blobs.length }));

@@ -47,7 +47,8 @@ export const removeLink = (links: BoxLink[], link: BoxLink): BoxLink[] => links.
 
 /** A short name for a box, to show in lists: a frame's title, or the first words it holds. */
 export function boxLabel(b: Block): string {
-  const text = blockPlainText(b).replace(/\s+/g, ' ').trim();
+  // The first line only: a heading and the paragraph after it would otherwise run together.
+  const text = (blockPlainText(b).split('\n').map((l) => l.replace(/\s+/g, ' ').trim()).find(Boolean) ?? '').trim();
   if (b.type === 'image' && !text) return 'Picture';
   if (b.type === 'card') return 'Card';
   const kind = b.type === 'frame' ? 'Frame' : b.type === 'note' ? noteStyleLabel[b.style] : b.type[0].toUpperCase() + b.type.slice(1);
