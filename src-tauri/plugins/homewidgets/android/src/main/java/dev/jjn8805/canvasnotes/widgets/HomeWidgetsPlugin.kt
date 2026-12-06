@@ -9,6 +9,7 @@ import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.provider.Settings
 import android.os.Build
 import app.tauri.annotation.Command
@@ -83,6 +84,16 @@ class HomeWidgetsPlugin(private val activity: Activity) : Plugin(activity) {
             activity.requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 4217)
         }
         invoke.resolve(notifications(JSObject()))
+    }
+
+    /** Opens the phone's "Alarms & reminders" page for this app, where it can be allowed to ring on the exact minute (Android 12 and later). */
+    @Command
+    fun exact(invoke: Invoke) {
+        if (Build.VERSION.SDK_INT >= 31) {
+            val i = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:" + activity.packageName)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            activity.startActivity(i)
+        }
+        invoke.resolve()
     }
 
     /** Opens the phone's own settings page for this app's notifications (the place to turn them back on after saying no). */

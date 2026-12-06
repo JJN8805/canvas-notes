@@ -2235,4 +2235,5 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 .ci:hover .ci-bell, .ci-bell:focus-visible, .ci-bell.on { opacity: 0.85; }
 .ci-bell.on { color: var(--accent); }
 .ci-bell:hover { background: var(--hover); }
-@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .ci-bell { opacity: 0.6; padding: 8px; } .ci-bell.on { opacity: 1; } }
+/* The page is shown at about half size on a phone, so the touch area is generous; negative margins keep the row from growing. */
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .ci-bell { opacity: 0.6; padding: 12px; margin: -10px -6px -10px 0; } .ci-bell.on { opacity: 1; } }

@@ -328,6 +328,28 @@ describe('the workspace actions', () => {
     expect((await storage.loadPage(lost!))!.title).toBe('Inbox');
   });
 
+  it('clears and logs a repeating list in a workspace that is not open, from storage, leaving the open workspace alone', async () => {
+    const { closeDuePeriodsElsewhere } = await import('../src/store/repeat');
+    const { startRepeat } = await import('../src/lib/repeat');
+    const w = createWorkspace('Student');
+    await flushGroups();
+    const rule = startRepeat('days', 1, '05:00', new Date(Date.now() - 3 * 86_400_000));
+    const list = (id: string) => ({ id, type: 'checklist', x: 0, y: 0, w: 200, h: 60, z: 1, items: [{ id: 'a', text: 'Water', done: true }, { id: 'b', text: 'Walk', done: false }], repeat: rule }) as never;
+    await storage.savePage(page('elsewhere', { workspace: w.id, blocks: [list('c1')], updated: 77 }));
+    const mine = createPage({ title: 'Open one', blocks: [list('c2')] });
+    await flushAll();
+    expect(await closeDuePeriodsElsewhere()).toBe(1); // only the page of the other workspace
+    const done = (await storage.loadPage('elsewhere'))!;
+    const b = done.blocks[0] as unknown as { items: { done: boolean }[]; repeat: { k: number; log: { done: number; total: number }[] } };
+    expect(b.items.every((i) => !i.done)).toBe(true);
+    expect(b.repeat.log[0]).toMatchObject({ done: 1, total: 2 });
+    expect(b.repeat.k).toBeGreaterThanOrEqual(2);
+    expect(done.updated).toBe(77); // not "edited just now"
+    const open = st().pages[mine.id].blocks[0] as unknown as { items: { done: boolean }[] };
+    expect(open.items[0].done).toBe(true); // the open workspace is the in-memory pass's job
+    expect(await closeDuePeriodsElsewhere()).toBe(0); // nothing more to do
+  });
+
   it('keeps a template to one workspace when asked, and shares it again', async () => {
     const w = createWorkspace('Student');
     const t = createPage({ title: 'Cornell', kind: 'template' });

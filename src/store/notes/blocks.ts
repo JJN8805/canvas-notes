@@ -165,6 +165,7 @@ export function duplicateBlocksMap(pageId: string, ids: string[], opts: { histor
     if (c.type === 'checklist') {
       c.items.forEach((i) => (i.id = newId()));
       delete c.track; // a copy starts with no daily history
+      if (c.repeat) c.repeat = { ...c.repeat, log: [] }; // and no log of finished periods (it keeps the schedule)
     }
     return c;
   });

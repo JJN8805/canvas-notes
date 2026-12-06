@@ -180,6 +180,9 @@ export async function ensureNotifications(): Promise<void> {
   }
 }
 
+/** The phone's own page where this app can be allowed to ring on the exact minute. */
+export const openExactAlarmSettings = () => call('exact').catch((e) => console.error(e));
+
 /** The phone's own page for this app's notifications. */
 export const openNotificationSettings = () => call('alerts').catch((e) => console.error(e));
 

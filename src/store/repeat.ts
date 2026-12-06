@@ -7,7 +7,7 @@ import type { ChecklistBlock, ChecklistRepeat, ItemReminder } from '../types';
 import { describeRepeat } from '../lib/attendance';
 import { isTemplate } from '../lib/pages';
 import { advanceTo, describeReminder, parseReminder, startRepeat } from '../lib/repeat';
-import { mutatePage, updateBlock, useNotes } from './notes';
+import { flushAll, get, getStorage, mutatePage, updateBlock, useNotes } from './notes';
 import { ask, confirmDanger, openMenu, toast } from './ui';
 
 export function setRepeat(pageId: string, blockId: string, rule: ChecklistRepeat | null) {
@@ -118,6 +118,34 @@ export function closeDuePeriods(now: number = Date.now()): number {
       },
       { history: 'none', touch: false },
     );
+  }
+  return cleared;
+}
+
+/**
+ * The same for the pages of the workspaces that are not open. The store holds only the open workspace, so these are read from storage,
+ * changed there and saved without touching "last edited" (nothing is shown on screen, and the next time that workspace opens the list
+ * is already cleared and logged). A page saved elsewhere in the meantime is left alone: the next pass tries again. Returns how many
+ * lists were cleared.
+ */
+export async function closeDuePeriodsElsewhere(now: number = Date.now()): Promise<number> {
+  await flushAll(); // what is open and unsaved is stored first, so nothing here works from an older copy
+  const storage = getStorage();
+  const open = new Set(Object.keys(get().pages));
+  let cleared = 0;
+  for (const p of (await storage.loadAll()).pages) {
+    if (open.has(p.id) || isTemplate(p) || !p.blocks.some((b) => b.type === 'checklist' && b.repeat)) continue;
+    let changed = false;
+    const blocks = p.blocks.map((b) => {
+      if (b.type !== 'checklist' || !b.repeat) return b;
+      const { block, closed } = advanceTo(b, now);
+      if (closed.length) {
+        changed = true;
+        cleared++;
+      }
+      return block;
+    });
+    if (changed && !(await storage.savePage({ ...p, blocks })).ok) cleared--; // changed under us: try again next time
   }
   return cleared;
 }

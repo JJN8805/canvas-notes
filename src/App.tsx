@@ -25,7 +25,7 @@ import { initSync } from './sync/controller';
 import { setupDesktopWidgets } from './widgets';
 import { startAutoArchive } from './store/autoArchive';
 import { startHomeWidgets } from './store/homeWidgets';
-import { closeDuePeriods } from './store/repeat';
+import { closeDuePeriods, closeDuePeriodsElsewhere } from './store/repeat';
 import { switchWorkspace } from './store/workspaces';
 import { isCaptureShortcut, listWorkspaces, workspaceShortcut } from './lib/workspaces';
 import { quickCaptureFlow } from './components/library/workspaceMenu';
@@ -84,9 +84,24 @@ export function App() {
     run();
     const t = window.setInterval(run, 30_000);
     document.addEventListener('visibilitychange', run);
+    // The workspaces that are not open are read from storage, so that is done less often: shortly after start, every 15 minutes and on
+    // coming back after a while.
+    let last = 0;
+    const elsewhere = () => {
+      if (Date.now() - last < 5 * 60_000) return;
+      last = Date.now();
+      void closeDuePeriodsElsewhere().catch((e) => console.warn('Repeating lists in other workspaces', e));
+    };
+    const first = window.setTimeout(elsewhere, 20_000);
+    const slow = window.setInterval(elsewhere, 15 * 60_000);
+    const back = () => !document.hidden && elsewhere();
+    document.addEventListener('visibilitychange', back);
     return () => {
       window.clearInterval(t);
+      window.clearTimeout(first);
+      window.clearInterval(slow);
       document.removeEventListener('visibilitychange', run);
+      document.removeEventListener('visibilitychange', back);
     };
   }, [status]);
 

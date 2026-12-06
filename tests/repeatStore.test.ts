@@ -53,6 +53,23 @@ describe('a list that clears itself', () => {
   });
 });
 
+describe('copying a repeating list', () => {
+  it('keeps the schedule but starts with no log of finished periods', async () => {
+    const { duplicateBlocks } = await import('../src/store/notes');
+    const p = pageWithList();
+    setRepeat(p.id, 'c1', { ...startRepeat('days', 1, '05:00', new Date(Date.now() - 3 * 86_400_000)) });
+    closeDuePeriods();
+    expect(listOf(p.id).repeat!.log.length).toBeGreaterThan(0);
+    duplicateBlocks(p.id, ['c1']);
+    const lists = st().pages[p.id].blocks.filter((b) => b.type === 'checklist') as ChecklistBlock[];
+    expect(lists).toHaveLength(2);
+    const copy = lists.find((b) => b.id !== 'c1')!;
+    expect(copy.repeat).toMatchObject({ every: 'days', n: 1, at: '05:00' });
+    expect(copy.repeat!.log).toEqual([]);
+    expect(lists.find((b) => b.id === 'c1')!.repeat!.log.length).toBeGreaterThan(0); // the original keeps its own
+  });
+});
+
 describe('the attendance page of a repeating list', () => {
   it('is made with one row per finished period', async () => {
     const p = pageWithList();

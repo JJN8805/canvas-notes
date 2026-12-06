@@ -1,4 +1,4 @@
-import { addHomeWidget, ensureNotifications, openNotificationSettings, useHomeWidgets, type WidgetKind } from '../../store/homeWidgets';
+import { addHomeWidget, ensureNotifications, openExactAlarmSettings, openNotificationSettings, useHomeWidgets, type WidgetKind } from '../../store/homeWidgets';
 import { useFeature } from '../../store/features';
 import { Icon, type IconName } from './Icon';
 
@@ -35,7 +35,20 @@ export function HomeWidgetsSection() {
         A bell on a to-do item shows a notification at the time you choose, even with the app closed, with <strong>Done</strong> and <strong>Snooze</strong> buttons. The phone is told about the next two weeks each time you open the app.
       </p>
       {notifications ? (
-        <p className="hw-tip">{exact ? 'Notifications are allowed.' : 'Notifications are allowed. Android may show a reminder a few minutes late; to make them exact, allow “Alarms & reminders” for Canvas Notes in the phone’s app settings.'}</p>
+        exact ? (
+          <p className="hw-tip">Notifications are allowed, and reminders ring on the minute.</p>
+        ) : (
+          <div className="hw-list">
+            <p className="hw-tip">Notifications are allowed, but Android may show a reminder a few minutes late.</p>
+            <button className="hw-add" onClick={() => void openExactAlarmSettings()}>
+              <Icon name="today" size={22} />
+              <span>
+                <strong>Ring on the exact minute</strong>
+                <small>Turn on “Alarms &amp; reminders” for Canvas Notes.</small>
+              </span>
+            </button>
+          </div>
+        )
       ) : (
         <div className="hw-list">
           <button className="hw-add" onClick={() => void ensureNotifications()}>

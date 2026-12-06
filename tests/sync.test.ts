@@ -110,6 +110,24 @@ describe('Wi-Fi sync', () => {
     expect((await sync()).conflicts).toBe(0);
   });
 
+  it('is not a conflict when both devices made the very same change (a list clearing itself at the end of its period)', async () => {
+    await save(laptop, page('a', 'Habits'));
+    await sync();
+    const cleared = (extra: object) => page('a', 'Habits', { blocks: [{ id: 'c', type: 'checklist', x: 0, y: 0, w: 200, h: 50, z: 1, items: [{ id: 'i', text: 'Water', done: false }], ...extra } as never] });
+    await save(laptop, cleared({ marker: 1 }));
+    await save(phone, cleared({ marker: 1 })); // identical content, different etags and times
+    const r = await sync();
+    expect(r.conflicts).toBe(0);
+    expect(await titles(laptop)).toEqual(['Habits']); // no "(conflicted copy)"
+    expect(await titles(phone)).toEqual(['Habits']);
+    expect((await sync()).sent).toBe(0); // and they agree afterwards
+    // a real difference still keeps both
+    await save(laptop, cleared({ marker: 2 }));
+    await save(phone, cleared({ marker: 3 }));
+    expect((await sync()).conflicts).toBe(1);
+    expect(await titles(phone)).toHaveLength(2);
+  });
+
   it('syncs deletions both ways', async () => {
     await save(laptop, page('a', 'Keep'));
     await save(laptop, page('b', 'Delete on laptop'));

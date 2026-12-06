@@ -16,6 +16,7 @@
  */
 import type { Block } from '../types';
 import { newId } from '../lib/util';
+import { stableJson } from '../lib/contentHash';
 import { groupFileIds, pageFileIds } from '../lib/files';
 import type { GroupRecord, ImagePayload, PageRecord, SyncKind, SyncMeta, SyncRecord, SyncStore } from '../storage/types';
 
@@ -197,6 +198,18 @@ async function syncRound(store: SyncStore, send: Send, report: SyncReport): Prom
     const p = plan(kind, await store.listMeta(kind), kind === 'page' ? manifest.pages : manifest.groups);
     report.conflicts += p.conflicts;
 
+    // Both sides may have made the very same change on their own (a list that clears itself at the end of its period is cleared by
+    // whichever device is open first, and both get the same result): that is not a conflict, so no copy is kept; the pull below just
+    // brings the laptop's etag over.
+    if (kind === 'page' && p.copies.length) {
+      const same = await identicalPages(store, send, p.copies);
+      if (same.size) {
+        p.copies = p.copies.filter((id) => !same.has(id));
+        p.conflicts -= same.size;
+        report.conflicts -= same.size;
+      }
+    }
+
     // Keep our side of a two-sided edit as a separate page.
     if (p.copies.length) {
       const mine = (await store.getRecords('page', p.copies)) as PageRecord[];
@@ -274,6 +287,21 @@ async function syncRound(store: SyncStore, send: Send, report: SyncReport): Prom
   }
 
   return again;
+}
+
+/** The ids among `ids` whose content here is exactly what the laptop holds (only the bookkeeping differs). */
+async function identicalPages(store: SyncStore, send: Send, ids: string[]): Promise<Set<string>> {
+  const content = (r: PageRecord) => {
+    const { etag: _e, created: _c, updated: _u, deleted: _d, ...rest } = r;
+    return stableJson(rest);
+  };
+  const mine = new Map(((await store.getRecords('page', ids)) as PageRecord[]).map((r) => [r.id, content(r)]));
+  const same = new Set<string>();
+  for (const chunk of chunks(ids, CHUNK)) {
+    const { records } = await send<{ records: SyncRecord[] }>({ op: 'get', kind: 'page', ids: chunk });
+    for (const rec of records as PageRecord[]) if (!rec.deleted && mine.get(rec.id) === content(rec)) same.add(rec.id);
+  }
+  return same;
 }
 
 async function sendImages(store: SyncStore, send: Send, ids: string[]): Promise<number> {

@@ -19,8 +19,9 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_page_info" />
         </receiver>
 
-        <!-- The alarm is sent by this app to itself. The restart / update / clock broadcasts only come from the system, and the receiver only re-reads this app's own files. -->
-        <receiver android:name=".ReminderReceiver" android:exported="true">
+        <!-- Not exported: no other app can reach it. The alarm is this app's own PendingIntent, and the restart / update / clock / time zone
+             broadcasts come from the system, which Android always lets through to a private component. It only re-reads this app's own files. -->
+        <receiver android:name=".ReminderReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />

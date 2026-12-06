@@ -68,6 +68,7 @@ export function cloneContent(src: Content): Content {
     if (b.type === 'checklist') {
       b.items.forEach((i) => (i.id = newId()));
       delete b.track; // a copy starts with no daily history
+      if (b.repeat) b.repeat = { ...b.repeat, log: [] }; // and no log of finished periods (it keeps the schedule)
     }
   });
   c.arrows = c.arrows
