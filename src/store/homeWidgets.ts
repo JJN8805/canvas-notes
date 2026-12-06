@@ -38,7 +38,7 @@ let running: Promise<void> = Promise.resolve();
 /** One thing at a time: applying and publishing both read and write the same notes. */
 const queued = (job: () => Promise<void>) => (running = running.then(job).catch((e) => console.error('Home screen widgets', e)));
 
-async function everything() {
+export async function everything() {
   const storage = getStorage();
   const loaded = await storage.loadAll();
   const rows = splitGroups(loaded.groups, null).workspaces;

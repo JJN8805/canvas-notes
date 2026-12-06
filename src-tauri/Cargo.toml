@@ -1,6 +1,6 @@
 [package]
 name = "canvas-notes"
-version = "0.6.0"
+version = "0.6.1"
 description = "A free-canvas notes app that keeps everything on your computer"
 authors = ["JJN8805"]
 edition = "2021"
@@ -36,6 +36,8 @@ local-ip-address = "0.6"
 # Desktop widgets: start at login, and keep a single copy running.
 tauri-plugin-autostart = "2"
 tauri-plugin-single-instance = "2"
+# Reminders on a to-do item show as an operating system notification on a computer (an Android phone has its own, in plugins/homewidgets).
+tauri-plugin-notification = "2"
 
 [profile.release]
 # Smaller, faster release binary.

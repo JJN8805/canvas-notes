@@ -9,6 +9,16 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '0.6.1',
+    date: '2026-12-06',
+    title: 'Reminders on your computer',
+    items: [
+      'Reminders set with a to-do item’s bell now also show on a computer while Canvas Notes is running: as a system notification when the window is not in front, or as a message with a Done button when it is.',
+      'Settings → General → Reminders on this computer switches it on or off, asks the system for permission, and can send a test notification.',
+      'A repeating list’s attendance page fits a phone’s screen, its table is sized to its rows, and every entry of the Repeat menu has a picture.',
+    ],
+  },
+  {
     version: '0.6.0',
     date: '2026-12-06',
     title: 'Lists that clear themselves, and reminders',

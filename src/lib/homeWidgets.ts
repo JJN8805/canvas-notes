@@ -67,12 +67,31 @@ const title = (p: Page) => p.title.trim() || 'Untitled';
 const usable = (p: Page) => kindOf(p) !== 'template' && !isArchived(p);
 const lists = (p: Page): ChecklistBlock[] => p.blocks.filter((b): b is ChecklistBlock => b.type === 'checklist');
 
+/** A page's name for a list of many: with its workspace's name when there is more than one workspace. */
+const placeOf = (names: ReadonlyMap<string, string>) => (p: Page) => (names.size > 1 ? `${title(p)} · ${names.get(workspaceOf(p)) ?? ''}` : title(p)).replace(/ · $/, '');
+
+/** The reminders of every page that can have them (not templates, not archived) that fall in (from, to], soonest first: what a phone or a computer must show. */
+export function remindersBetween(pages: readonly Page[], names: ReadonlyMap<string, string>, from: number, to: number): WidgetReminder[] {
+  const place = placeOf(names);
+  const out: WidgetReminder[] = [];
+  for (const p of pages.filter(usable)) {
+    for (const b of lists(p)) {
+      if (!isSafeId(b.id) || !isSafeId(p.id)) continue;
+      for (const f of remindersIn(b, from, to)) {
+        const ref = `${p.id}|${b.id}|${f.itemId}`;
+        if (isSafeId(f.itemId)) out.push({ id: `${ref}@${f.at}`, at: f.at, text: f.text.slice(0, LIMITS.itemText), from: place(p), ref });
+      }
+    }
+  }
+  return out.sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
+}
+
 export const emptySnapshot = (): WidgetSnapshot => ({ v: 1, lists: [], pages: [], reminders: [], resets: [], notes: [] });
 
 /** What the widgets show, from every page of every workspace (`names`: workspace id → name, used when there is more than one). */
 export function buildSnapshot(pages: readonly Page[], names: ReadonlyMap<string, string>, now: number = Date.now(), boxes: readonly string[] = []): WidgetSnapshot {
   const mine = pages.filter(usable).sort((a, b) => b.updated - a.updated);
-  const place = (p: Page) => (names.size > 1 ? `${title(p)} · ${names.get(workspaceOf(p)) ?? ''}` : title(p)).replace(/ · $/, '');
+  const place = placeOf(names);
   const today: WidgetItem[] = [];
   const out: WidgetList[] = [];
   const reminders: WidgetReminder[] = [];

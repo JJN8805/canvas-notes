@@ -1,7 +1,7 @@
 {
   "$schema": "../gen/schemas/desktop-schema.json",
   "identifier": "desktop",
-  "description": "The start-at-login setting for the main window. Desktop only: the autostart plugin is not built for Android, and listing its permissions there stops the Android build.",
+  "description": "The start-at-login setting and reminder notifications for the main window (notify: shows a reminder; the other two ask the system whether it may). Desktop only: the autostart plugin is not built for Android, and listing its permissions there stops the Android build.",
   "windows": [
     "main"
   ],
@@ -13,6 +13,9 @@
   "permissions": [
     "autostart:allow-enable",
     "autostart:allow-disable",
-    "autostart:allow-is-enabled"
+    "autostart:allow-is-enabled",
+    "notification:allow-is-permission-granted",
+    "notification:allow-request-permission",
+    "notification:allow-notify"
   ]
 }

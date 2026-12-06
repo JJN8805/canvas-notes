@@ -94,7 +94,7 @@ export function chooseReminder(anchor: HTMLElement, pageId: string, block: Check
           setReminder(pageId, block.id, itemId, r);
           // loaded when needed: it is a heavy module and only an Android phone has anything to do with it
           void import('./homeWidgets').then((m) => m.ensureNotifications());
-          toast(`Reminder set ${describeReminder(r)}. On the phone it appears as a notification, even with the app closed.`);
+          toast(`Reminder set ${describeReminder(r)}. It shows as a notification on your phone (even with the app closed) and on this computer while Canvas Notes is running.`);
         }),
     },
     ...(item.remind ? [{ label: 'Remove the reminder', danger: true, action: () => setReminder(pageId, block.id, itemId, null) }] : []),

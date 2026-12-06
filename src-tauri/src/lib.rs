@@ -24,6 +24,10 @@ pub fn run() {
         Some(vec!["--background"]),
     ));
 
+    // Reminders on a computer: the operating system's own notification (desktop only; a phone's come from plugins/homewidgets).
+    #[cfg(desktop)]
+    let builder = builder.plugin(tauri_plugin_notification::init());
+
     let builder = builder
         // SQLite database at <app config dir>/canvas-notes.db (schema is created by the UI).
         .plugin(tauri_plugin_sql::Builder::default().build())

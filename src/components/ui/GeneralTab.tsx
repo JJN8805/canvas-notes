@@ -1,4 +1,5 @@
 import { HomeWidgetsSection } from './HomeWidgetsSection';
+import { DesktopRemindersSection } from './DesktopRemindersSection';
 import { useMemo } from 'react';
 import { useNotes } from '../../store/notes';
 import { useAddons } from '../../addons/store';
@@ -54,6 +55,7 @@ export function GeneralTab() {
       </div>
 
       <HomeWidgetsSection />
+      <DesktopRemindersSection />
 
       <Section title="Version and build">
         <div className="kv kv-info">

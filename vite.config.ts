@@ -46,6 +46,7 @@ export default defineConfig(({ command }) => ({
       '@tauri-apps/api/path',
       '@tauri-apps/api/window',
       '@tauri-apps/plugin-autostart',
+      '@tauri-apps/plugin-notification',
       '@tauri-apps/plugin-dialog',
       '@tauri-apps/plugin-fs',
       '@tauri-apps/plugin-sql',
