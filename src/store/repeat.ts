@@ -43,11 +43,12 @@ export function chooseRepeat(anchor: HTMLElement, pageId: string, block: Checkli
   const r = block.repeat;
   openMenu(anchor, [
     { heading: r ? `Clears ${describeRepeat(r)}` : 'Clear this list…' },
-    { label: 'Every day', check: r?.every === 'days' && r.n === 1, action: () => void begin(pageId, block, 'days', 1) },
-    { label: 'Every week', check: r?.every === 'weeks' && r.n === 1, action: () => void begin(pageId, block, 'weeks', 1) },
-    { label: 'Every month', check: r?.every === 'months' && r.n === 1, action: () => void begin(pageId, block, 'months', 1) },
+    { label: 'Every day', icon: 'today', check: r?.every === 'days' && r.n === 1, action: () => void begin(pageId, block, 'days', 1) },
+    { label: 'Every week', icon: 'calendar', check: r?.every === 'weeks' && r.n === 1, action: () => void begin(pageId, block, 'weeks', 1) },
+    { label: 'Every month', icon: 'calendar', check: r?.every === 'months' && r.n === 1, action: () => void begin(pageId, block, 'months', 1) },
     {
       label: 'Every N days…',
+      icon: 'repeat',
       action: () =>
         void ask({ title: 'Clear every how many days?', initial: r?.every === 'days' ? String(r.n) : '3', placeholder: '1 to 365', okLabel: 'Next' }).then((v) => {
           const n = Number(v);
@@ -60,6 +61,7 @@ export function chooseRepeat(anchor: HTMLElement, pageId: string, block: Checkli
           { separator: true as const },
           {
             label: 'Stop repeating',
+            icon: 'close' as const,
             danger: true,
             action: () =>
               void confirmDanger('Stop clearing this list?', 'The ticks stay as they are. The log of finished periods is forgotten.', 'Stop').then((ok) => ok && setRepeat(pageId, block.id, null)),

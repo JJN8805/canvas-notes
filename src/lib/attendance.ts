@@ -197,9 +197,14 @@ export function attendanceBlocks(source: ChecklistBlock, link: { pageId: string;
   return { blocks, svgs };
 }
 
-/** The period page is narrow on purpose: it must fit a phone's width at its starting zoom (about 780 canvas pixels). */
+/**
+ * The period page is narrow on purpose: it must fit a phone's width at its starting zoom (the page opens at 50% on a 360 px screen, so
+ * about 720 canvas pixels are shown; the content plus its margins must stay inside that, or its right-hand column is cut off).
+ */
 const PERIOD_X = 48;
-const PERIOD_W = 640;
+const PERIOD_W = 648;
+/** A table row is about 33 px high; the box gets its rows plus room for the scrollbar, so nothing is clipped. */
+const PERIOD_ROW_H = 34;
 const EVERY_WORD = { days: 'day', weeks: 'week', months: 'month' } as const;
 /** How a repeat rule reads in a sentence: "every day", "every 3 weeks". */
 export const describeRepeat = (r: { every: 'days' | 'weeks' | 'months'; n: number; at: string }) => `every ${r.n === 1 ? '' : r.n + ' '}${EVERY_WORD[r.every]}${r.n === 1 ? '' : 's'} at ${r.at}`;
@@ -221,7 +226,7 @@ function periodBlocks(source: ChecklistBlock, link: { pageId: string; blockId: s
       id: ATT_PREFIX + 'title', type: 'note', style: 'text', x: PERIOD_X, y: 48, w: PERIOD_W, h: 40, z: 1,
       html: `<h1>${esc(attendanceTitle(pageTitle))}</h1><p>The list clears itself ${esc(describeRepeat(r))}. Each finished period is logged here with how much of it you did. ${esc(summary)}</p>`,
     },
-    { id: SUMMARY_ID, type: 'table', x: PERIOD_X, y: 232, w: PERIOD_W, h: 72, z: 2, rows, attendance: link },
+    { id: SUMMARY_ID, type: 'table', x: PERIOD_X, y: 232, w: PERIOD_W, h: rows.length * PERIOD_ROW_H + 20, z: 2, rows, attendance: link },
   ] as unknown as Block[];
 }
 
