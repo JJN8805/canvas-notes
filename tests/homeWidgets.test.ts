@@ -97,3 +97,77 @@ describe('applying a new to-do', () => {
     expect(r.page.blocks[1].y).toBeGreaterThan(140);
   });
 });
+
+import { REMIND_DAYS } from '../src/lib/homeWidgets';
+import { startRepeat } from '../src/lib/repeat';
+
+describe('reminders, resets and ticks across a period boundary', () => {
+  const DAY = 86_400_000;
+  const now = new Date(2026, 11, 2, 10, 0).getTime();
+  const rep = (extra = {}) => ({ every: 'days' as const, n: 1, at: '05:00', anchor: '2026-12-01', k: 1, log: [], ...extra });
+  const withRemind = (done = false): Block => {
+    const b = list('c1', [['a', 'Water', done], ['b', 'Walk', false]], { repeat: rep() }) as Block & { items: { remind?: unknown }[] };
+    b.items[0].remind = { time: '08:00' };
+    return b;
+  };
+  it('puts the coming reminders and resets in the snapshot, soonest first, for the phone to wake at', () => {
+    const s = buildSnapshot([page('p1', 'Habits', [withRemind()])], new Map(), now);
+    expect(s.reminders[0]).toMatchObject({ ref: 'p1|c1|a', text: 'Water', from: 'Habits', at: new Date(2026, 11, 3, 8, 0).getTime() });
+    expect(s.reminders[0].id).toBe(`p1|c1|a@${s.reminders[0].at}`);
+    expect(s.reminders.every((r) => r.at > now && r.at <= now + REMIND_DAYS * DAY)).toBe(true);
+    expect(s.reminders).toHaveLength(REMIND_DAYS);
+    expect(s.resets[0]).toEqual({ list: 'p1|c1', at: new Date(2026, 11, 3, 5, 0).getTime() });
+    expect(buildSnapshot([page('p1', 'Plain', [list('c', [['a', 'x', false]])])], new Map(), now)).toMatchObject({ reminders: [], resets: [] });
+  });
+  it('leaves out reminders and resets of archived pages and templates, and keeps no more than the limits', () => {
+    const s = buildSnapshot([page('p1', 'Old', [withRemind()], { archived: true }), page('t', 'T', [withRemind()], { kind: 'template' })], new Map(), now);
+    expect(s.reminders).toEqual([]);
+    expect(s.resets).toEqual([]);
+  });
+  it('a tick made after the boundary closes the old period first, so it counts in the new one', () => {
+    const p = page('p1', 'Habits', [list('c1', [['a', 'Water', true], ['b', 'Walk', false]], { repeat: startRepeat('days', 1, '05:00', new Date(2026, 11, 1)) })]);
+    const tick = { id: 'x', at: new Date(2026, 11, 2, 7, 0).getTime(), type: 'toggle' as const, itemId: 'b', done: true };
+    const saved = applyToggle([p], tick, '2026-12-02')!;
+    const b = saved.blocks[0] as unknown as { items: { id: string; done: boolean }[]; repeat: { k: number; log: { done: number; ids: string[] }[] } };
+    expect(b.repeat.log).toMatchObject([{ done: 1, ids: ['a'] }]); // yesterday's tick was logged
+    expect(b.items.map((i) => [i.id, i.done])).toEqual([['a', false], ['b', true]]); // the new tick is in the new period
+    expect(b.repeat.k).toBe(1);
+  });
+  it('a tick made before the boundary stays in the old period and is logged when the period closes', () => {
+    const p = page('p1', 'Habits', [list('c1', [['a', 'Water', false]], { repeat: startRepeat('days', 1, '05:00', new Date(2026, 11, 1)) })]);
+    const saved = applyToggle([p], { id: 'x', at: new Date(2026, 11, 2, 4, 0).getTime(), type: 'toggle', itemId: 'a', done: true }, '2026-12-02')!;
+    expect((saved.blocks[0] as unknown as { items: { done: boolean }[] }).items[0].done).toBe(true);
+  });
+  it('ignores a tick from a period that was already closed', () => {
+    const p = page('p1', 'Habits', [list('c1', [['a', 'Water', false]], { repeat: rep({ k: 3 }) })]);
+    expect(applyToggle([p], { id: 'x', at: new Date(2026, 11, 2, 7, 0).getTime(), type: 'toggle', itemId: 'a', done: true }, '2026-12-04')).toBeNull();
+  });
+});
+
+describe('what a widget note may ask for', () => {
+  it('keeps a title, a chosen page and checklist mode, and repairs the rest', () => {
+    const { actions } = parseActions([
+      { id: 'a1', at: 1, type: 'capture', text: 'hello', title: '  A   title ', page: 'p1', checklist: true },
+      { id: 'a2', at: 1, type: 'capture', text: 'plain', title: 5, page: '../etc', checklist: 'yes' },
+    ]);
+    expect(actions[0]).toMatchObject({ type: 'capture', text: 'hello', title: 'A title', page: 'p1', checklist: true });
+    expect(actions[1]).toEqual({ id: 'a2', at: 1, type: 'capture', text: 'plain' });
+  });
+});
+
+describe('a box made into a widget', () => {
+  const note = (id: string, html: string, extra: object = {}): Block => ({ id, type: 'note', style: 'sticky', x: 0, y: 0, w: 200, h: 100, z: 1, html, ...extra }) as Block;
+  const p = page('p1', 'Trip', [note('n1', '<p>Passport</p>', { header: 'Pack' }), note('n2', '<p>x</p>', { style: 'code', code: 'x' }), list('c1', [['a', 'Milk', false]])]);
+  it('publishes the words of the chosen note boxes only, titled by the note header or the page', () => {
+    const s = buildSnapshot([p], new Map(), Date.now(), ['p1|n1', 'p1|n2', 'p1|c1', 'p1|missing', 'gone|n1']);
+    expect(s.notes).toEqual([{ id: 'p1|n1', title: 'Pack', text: 'Passport' }]); // the header is the title, not repeated in the words
+  });
+  it('says which boxes can be a widget', async () => {
+    const { widgetKindOf } = await import('../src/lib/homeWidgets');
+    expect(widgetKindOf(note('a', ''))).toBe('note');
+    expect(widgetKindOf(note('a', '', { style: 'code' }))).toBeNull();
+    expect(widgetKindOf(note('a', '', { doc: { size: 'a4' } }))).toBeNull();
+    expect(widgetKindOf(list('c', []))).toBe('list');
+    expect(widgetKindOf({ id: 'i', type: 'table', x: 0, y: 0, w: 1, h: 1, z: 1, rows: [['']] } as Block)).toBeNull();
+  });
+});

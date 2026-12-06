@@ -21,6 +21,15 @@ class ChooseActivity : AppCompatActivity() {
         // Only this app's own widgets: another app opening this screen changes nothing.
         if (provider == null || provider.packageName != packageName) return finish()
         val pages = provider.className == PageWidget::class.java.name
+        // A widget made from a box in the app already knows what it shows: bind it and close without asking.
+        // It must be the right kind of widget for that box (a list widget for a checklist, a page widget for a note), or it is left for the right one.
+        Store.peekPending(this)?.takeIf { if (pages) Store.note(this, it) != null else Store.list(this, it) != null }?.let { value ->
+            Store.clearPending(this)
+            Store.choose(this, widget, value)
+            Widgets.refreshAll(this)
+            setResult(Activity.RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widget))
+            return finish()
+        }
         val source = Store.snapshot(this).optJSONArray(if (pages) "pages" else "lists")
         val ids = ArrayList<String>()
         val names = ArrayList<String>()

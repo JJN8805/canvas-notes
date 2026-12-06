@@ -138,6 +138,44 @@ export interface ChecklistItem {
   id: string;
   text: string;
   done: boolean;
+  /** Optional notification (see lib/repeat.ts): a time of day, once on `date` or, on a repeating list, `offset` days into each period. */
+  remind?: ItemReminder;
+}
+export interface ItemReminder {
+  /** 'HH:MM', local time. */
+  time: string;
+  /** 'YYYY-MM-DD': fire once on that day. Absent = on every period of a repeating list. */
+  date?: string;
+  /** Repeating lists only: whole days after the period starts (0 = the first day). */
+  offset?: number;
+}
+/** One finished period of a repeating checklist: how much of it was done before it was cleared. */
+export interface PeriodEntry {
+  /** Which period (see lib/repeat.ts `boundaryOf`). */
+  k: number;
+  /** The day it began, 'YYYY-MM-DD'. */
+  start: string;
+  done: number;
+  total: number;
+  /** Ids of the items that were done, so an item's own streak can be told. */
+  ids: string[];
+}
+/**
+ * A checklist that clears itself at the end of every period, in a loop (see lib/repeat.ts). Absent = never clears on its own, and older
+ * app versions simply ignore it.
+ */
+export interface ChecklistRepeat {
+  every: 'days' | 'weeks' | 'months';
+  /** Every `n` days / weeks / months (1..365 days, 1..52 weeks, 1..24 months). */
+  n: number;
+  /** When the period ends and the list clears, 'HH:MM'. */
+  at: string;
+  /** The first day of period 0, 'YYYY-MM-DD'; every later period is counted from it. */
+  anchor: string;
+  /** The period the list's current ticks belong to. */
+  k: number;
+  /** The finished periods, oldest first (the newest 400 are kept). */
+  log: PeriodEntry[];
 }
 /**
  * Daily tracking for a checklist (see lib/attendance.ts). Absent = not tracked, and older app versions simply ignore it.
@@ -156,6 +194,7 @@ export interface ChecklistBlock extends BlockBase {
   type: 'checklist';
   items: ChecklistItem[];
   track?: ChecklistTrack;
+  repeat?: ChecklistRepeat;
 }
 export interface TableBlock extends BlockBase {
   type: 'table';

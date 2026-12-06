@@ -33,7 +33,7 @@ export function findAttendancePage(sourceId: string, blockId: string): Page | nu
 /** Opens the attendance page for a tracked checklist, making it the first time. Returns its id. */
 export function ensureAttendancePage(sourceId: string, blockId: string): string | null {
   const src = get().pages[sourceId];
-  const list = src?.blocks.find((b): b is ChecklistBlock => b.id === blockId && b.type === 'checklist' && !!b.track);
+  const list = src?.blocks.find((b): b is ChecklistBlock => b.id === blockId && b.type === 'checklist' && (!!b.track || !!b.repeat));
   if (!src || !list) return null;
   const existing = findAttendancePage(sourceId, blockId);
   if (existing) {
@@ -85,7 +85,7 @@ export async function refreshAttendanceOnce(attendancePageId: string) {
   const att = get().pages[attendancePageId];
   const link = att && attendanceLink(att);
   const src = link && get().pages[link.pageId];
-  const list = src && src.blocks.find((b): b is ChecklistBlock => b.id === link.blockId && b.type === 'checklist' && !!b.track);
+  const list = src && src.blocks.find((b): b is ChecklistBlock => b.id === link.blockId && b.type === 'checklist' && (!!b.track || !!b.repeat));
   if (!att || !link || !src || !list) return;
   const { blocks, svgs } = attendanceBlocks(list, link, src.title, dateKey());
   for (const g of blocks) {

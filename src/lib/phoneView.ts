@@ -1,6 +1,11 @@
-/** Rules for the phone layout (pure). A phone is a narrow window: the same breakpoint the stylesheet uses. */
+/**
+ * Rules for the phone layout (pure). A phone is a narrow window, or a touch screen that is short: a phone turned on its side is wider than
+ * the breakpoint but still only about 360 px tall, and needs the phone layout, not the laptop's. A touch laptop is taller than that.
+ * The stylesheet uses the same two conditions (`SHORT_TOUCH`), so keep them in step.
+ */
 export const PHONE_MAX_WIDTH = 760;
-export const PHONE_QUERY = `(max-width: ${PHONE_MAX_WIDTH}px)`;
+export const SHORT_TOUCH_MAX_HEIGHT = 520;
+export const PHONE_QUERY = `(max-width: ${PHONE_MAX_WIDTH}px), (pointer: coarse) and (max-height: ${SHORT_TOUCH_MAX_HEIGHT}px)`;
 
 /**
  * Where a page starts on a phone: wide enough that its words are readable, from the top left of what is on it. The zoom makes the content

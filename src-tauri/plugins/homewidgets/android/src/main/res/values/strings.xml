@@ -27,4 +27,11 @@
         <item quantity="one">%d change waiting for the app</item>
         <item quantity="other">%d changes waiting for the app</item>
     </plurals>
+    <string name="cnw_channel">Reminders</string>
+    <string name="cnw_done">Done</string>
+    <string name="cnw_snooze">Snooze 10 min</string>
+    <string name="widget_title_hint">Title (optional)</string>
+    <string name="widget_as_list">Each line is a to-do item</string>
+    <string name="widget_destination">Which page the note goes to</string>
+    <string name="widget_inbox">Inbox</string>
 </resources>

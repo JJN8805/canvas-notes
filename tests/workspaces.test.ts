@@ -309,6 +309,25 @@ describe('the workspace actions', () => {
     expect(st().pages[mine!].blocks).toHaveLength(1);
   });
 
+  it('a quick note can carry a title, become a checklist, or go to a page chosen on the widget (even in another workspace)', async () => {
+    const w = createWorkspace('Student');
+    await flushGroups();
+    const target = (await captureTo(w.id, 'first'))!; // the Inbox of Student
+    const titled = await captureTo('', 'Buy milk', { title: '  Shopping  ', page: target });
+    expect(titled).toBe(target); // went to the chosen page, not Main's Inbox
+    const page = (await storage.loadPage(target))!;
+    const note = page.blocks[1] as unknown as { header?: string; html: string };
+    expect(note.header).toBe('Shopping');
+    expect(note.html).toContain('Buy milk');
+    const list = await captureTo('', '- eggs\n\n[ ] bread\n  tea ', { checklist: true, page: target });
+    const box = (await storage.loadPage(list!))!.blocks[2] as unknown as { type: string; items: { text: string; done: boolean }[] };
+    expect(box.type).toBe('checklist');
+    expect(box.items.map((i) => i.text)).toEqual(['eggs', 'bread', 'tea']);
+    // a chosen page that is gone: the note still lands in the Inbox
+    const lost = await captureTo('', 'orphan', { page: 'doesnotexist' });
+    expect((await storage.loadPage(lost!))!.title).toBe('Inbox');
+  });
+
   it('keeps a template to one workspace when asked, and shares it again', async () => {
     const w = createWorkspace('Student');
     const t = createPage({ title: 'Cornell', kind: 'template' });

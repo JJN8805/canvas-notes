@@ -25,6 +25,7 @@ import { initSync } from './sync/controller';
 import { setupDesktopWidgets } from './widgets';
 import { startAutoArchive } from './store/autoArchive';
 import { startHomeWidgets } from './store/homeWidgets';
+import { closeDuePeriods } from './store/repeat';
 import { switchWorkspace } from './store/workspaces';
 import { isCaptureShortcut, listWorkspaces, workspaceShortcut } from './lib/workspaces';
 import { quickCaptureFlow } from './components/library/workspaceMenu';
@@ -74,6 +75,19 @@ export function App() {
   // Android home screen widgets: apply what was done on them, and keep what they show up to date.
   useEffect(() => {
     if (status === 'ready') void startHomeWidgets();
+  }, [status]);
+
+  // Lists that clear themselves every period: close any period that ended (at start, every half minute, and on coming back).
+  useEffect(() => {
+    if (status !== 'ready') return;
+    const run = () => void closeDuePeriods();
+    run();
+    const t = window.setInterval(run, 30_000);
+    document.addEventListener('visibilitychange', run);
+    return () => {
+      window.clearInterval(t);
+      document.removeEventListener('visibilitychange', run);
+    };
   }, [status]);
 
   const syncOn = useFeature('sync');

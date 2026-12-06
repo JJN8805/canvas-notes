@@ -257,7 +257,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .side-settings:hover { background: var(--hover); color: var(--ink); }
 .side-settings + .side-foot { margin-top: 0; }
 @media (pointer: coarse) { .grab { display: none; } }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .side-settings { margin: 0; flex: none; border: 1px solid var(--rule); border-radius: 999px; padding: 5px 10px; }
   .tools { max-width: calc(100% - 16px); overflow-x: auto; }
   .ed-template { order: 1; }
@@ -288,7 +288,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .empty p { margin: 0 0 16px; color: var(--graphite); }
 .empty .row { display: flex; gap: 8px; flex-wrap: wrap; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .library { grid-template-columns: 1fr; grid-template-rows: 1fr; }
   .nav-item .gm { display: none; }
   .main { padding: 20px 16px calc(96px + env(safe-area-inset-bottom, 0px)); }
@@ -393,7 +393,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .multi-bar .btn { padding: 5px 10px; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .tools { left: 50%; top: auto; bottom: 12px; transform: translateX(-50%); flex-direction: row; }
   .tool { min-width: 52px; }
   .zoom { bottom: 84px; right: 10px; }
@@ -657,7 +657,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .code-input { font-family: var(--mono); letter-spacing: 0.04em; }
 .dialog .row.spread { justify-content: space-between; }
 .btn:disabled { opacity: 0.6; cursor: default; }
-@media (max-width: 760px) { .kv { grid-template-columns: 1fr; gap: 4px; } .kv .k:not(:first-child) { margin-top: 8px; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .kv { grid-template-columns: 1fr; gap: 4px; } .kv .k:not(:first-child) { margin-top: 8px; } }
 
 /* ------------------------------------------------------------------
    Phones and touch screens
@@ -1153,7 +1153,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .minimap b { position: absolute; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); border-radius: 2px; box-sizing: border-box; }
 .lock-badge { position: absolute; top: -8px; right: -8px; width: 20px; height: 20px; display: grid; place-items: center; background: var(--sheet); border: 1px solid var(--rule); border-radius: 50%; color: var(--graphite); box-shadow: var(--lift); z-index: 3; pointer-events: auto; }
 .block.locked .grab { cursor: default; }
-@media (max-width: 760px) { .minimap { bottom: 130px; right: 10px; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .minimap { bottom: 130px; right: 10px; } }
 .quickkeys { margin: 6px 0 14px; }
 .quickkeys-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px 16px; margin: 8px 0; }
 .quickkey { display: flex; align-items: center; gap: 10px; font-size: 14px; }
@@ -1214,7 +1214,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cf-card:active { cursor: grabbing; }
 .cf-card .ctile { width: 100%; }
 .cf-legacy { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin: 16px 0 20px; padding: 10px 14px; border: 1px solid var(--rule); border-radius: 10px; background: color-mix(in srgb, var(--accent) 8%, var(--sheet)); font-size: 14px; }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .cf { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); }
   .cf-tree { border-right: 0; border-bottom: 1px solid var(--rule); max-height: 34vh; padding: 12px 14px; }
   .cf-main { padding: 16px 16px 64px; }
@@ -1257,7 +1257,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .cf-tree-head .icon-btn:hover, .cf-tree-head .icon-btn:focus-visible { opacity: 1; }
 .cf.tree-closed { grid-template-columns: minmax(0, 1fr); }
 .cf-show { width: 28px; height: 28px; margin: -4px 8px -4px 0; vertical-align: middle; border: 1px solid var(--rule); border-radius: 6px; background: var(--sheet); }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .side-toggle, .side-open { display: none; }
   .library.side-closed { grid-template-columns: 1fr; }
   .library.side-closed .main:not(:has(> .cf)) { padding-left: 16px; }
@@ -1461,7 +1461,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tree3d-tip { position: absolute; z-index: 3; padding: 3px 8px; border-radius: 6px; background: var(--ink); color: var(--sheet); font-size: 12px; pointer-events: none; max-width: 280px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tree3d-help { position: absolute; left: 12px; bottom: 8px; font-size: 12px; color: var(--graphite); pointer-events: none; }
 .tree3d-btns { position: absolute; right: 12px; top: 10px; display: flex; gap: 6px; }
-@media (max-width: 760px) { .graph-body, .tree3d { grid-template-columns: minmax(0, 1fr); } .graph-panel, .tree-list { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--rule); } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .graph-body, .tree3d { grid-template-columns: minmax(0, 1fr); } .graph-panel, .tree-list { max-height: 30vh; border-right: 0; border-bottom: 1px solid var(--rule); } }
 
 /* ---------- The 3D page view ---------- */
 .dialog.spaceview { width: min(1320px, 98vw); height: min(900px, 94vh); max-width: none; padding: 0; display: flex; flex-direction: column; overflow: hidden; }
@@ -1473,7 +1473,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .space-name { margin: 0; font-weight: 600; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .space-btns { display: flex; flex-wrap: wrap; gap: 6px; }
 .space-hint { margin: 0; font-size: 12.5px; color: var(--graphite); line-height: 1.45; }
-@media (max-width: 760px) { .space-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; } .space-body .graph-panel { order: 2; max-height: 36vh; overflow-y: auto; border-right: 0; border-top: 1px solid var(--rule); } .space-body .tree3d-stage { order: 1; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .space-body { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; } .space-body .graph-panel { order: 2; max-height: 36vh; overflow-y: auto; border-right: 0; border-top: 1px solid var(--rule); } .space-body .tree3d-stage { order: 1; } }
 
 /* ---- The "/" insert menu (Notion's slash menu) ---- */
 .slash { position: fixed; z-index: 90; width: 280px; max-height: min(420px, 70vh); display: flex; flex-direction: column; background: var(--sheet); border: 1px solid var(--rule); border-radius: 10px; box-shadow: var(--lift); overflow: hidden; }
@@ -1563,7 +1563,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .phone-sheet .nav-item { min-height: 48px; font-size: 15px; }
 @keyframes sheet-up { from { transform: translateY(40px); opacity: 0.6; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .phone-sheet { animation: none; } }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .main .controls .new-page-btn { display: none; } /* the floating button does it */
   .main .controls { width: 100%; }
   .main .controls .search-wrap { flex: 1 1 100%; }
@@ -1574,7 +1574,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 /* The page header on a phone: one row (back, title, star, undo, redo, more), everything else a tap away. */
 .ed-more { display: none; }
 .ed-lbl-more { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .ed-head { flex-wrap: wrap; gap: 2px 4px; padding: 4px 6px; }
   .ed-head .ed-back { order: 0; padding: 0; width: 44px; height: 44px; justify-content: center; }
   .ed-back-lbl { display: none; }
@@ -1625,7 +1625,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 
 /* The Journal on a phone: no book frame, one scrolling row of buttons, the day's page gets the room; clear of the tabs. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .main-journal { padding: 8px 0 calc(56px + env(safe-area-inset-bottom, 0px)); }
   .journal { gap: 6px; }
   .journal-bar { padding: 0 12px; gap: 6px; }
@@ -1639,14 +1639,14 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .book-heading .wd { font-size: 20px; }
   .book-heading .dt { font-size: 14px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .cf-tree { max-height: 30vh; }
   .cf-new { display: none; } /* the toolbar below has "New folder" */
 }
 
 /* Buttons that exist for the phone (no keyboard): in the header's opened panel, and the "Commands" row of the More sheet. */
 .ed-phoneonly { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .ed-head.more .ed-phoneonly { display: inline-flex; order: 5; flex: 1 1 100%; min-height: 44px; justify-content: flex-start; }
 }
 .sheet-cmd { display: flex; align-items: center; gap: 10px; width: calc(100% - 24px); margin: 4px 12px 0; min-height: 52px; padding: 8px 14px; border: 1px solid var(--rule); border-radius: 12px; background: var(--sheet); color: var(--ink); font: inherit; font-size: 15px; font-weight: 500; cursor: pointer; text-align: left; }
@@ -1678,7 +1678,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 .select-bar { position: sticky; bottom: 12px; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 18px auto 0; width: fit-content; max-width: 100%; padding: 8px 10px; background: var(--sheet); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--lift); }
 .select-count { font-weight: 600; font-size: 14px; padding: 0 6px; }
 .btn.danger-text { color: var(--danger); }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .select-bar { position: fixed; left: 8px; right: 8px; bottom: calc(64px + env(safe-area-inset-bottom, 0px)); width: auto; z-index: 45; justify-content: center; }
 }
 
@@ -1749,7 +1749,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 
 /* The template picker: rows keep their height (they collapsed to thin bars when the grid was one column), and two columns fit a phone. */
 .tpl-grid { grid-auto-rows: max-content; min-height: 0; flex: 1 1 auto; }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .tpl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .dialog.picker { max-height: 90vh; }
 }
@@ -1760,7 +1760,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 .palette-ico { flex: none; }
 .palette-row { align-items: center; }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* Dropdowns are wide enough for their words, and the row of controls wraps instead of squeezing them. */
   select.field { min-width: 118px; }
   .main .controls select.field { flex: 1.5 1 128px; }
@@ -1793,7 +1793,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .cf-main { padding: 14px 12px 88px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* The journal's day controls wrap onto a second row rather than sliding out of sight. */
   .journal-bar .controls { flex-wrap: wrap; overflow: visible; }
   /* The opened page header: the short buttons in two columns (not one long list that pushes the page off the screen). */
@@ -1811,7 +1811,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .spaceview .space-write .field { flex: 1; min-width: 0; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* The row of controls under the search box: the sort menu, Sync and Select fit on one row. */
   .main .controls select.field { flex: 1.5 1 120px; }
   .main .controls > .btn { flex: 1 1 74px; padding-left: 8px; padding-right: 8px; }
@@ -1819,7 +1819,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .card-menu, .card .card-menu { width: 36px; height: 36px; top: 4px; right: 4px; background: color-mix(in srgb, var(--sheet) 82%, transparent); backdrop-filter: blur(2px); }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* Journal: the day arrows and date on one row, the three buttons side by side under them. */
   .journal-bar .controls { width: 100%; }
   .journal-bar .controls > .btn { flex: 1 1 30%; min-width: 0; justify-content: center; padding-left: 6px; padding-right: 6px; font-size: 13px; }
@@ -1833,7 +1833,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 }
 
 .cf-show-lbl { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* The folder tree, when shown, is a short list that scrolls, not a third of the screen; its button says what it is. */
   .cf-tree { max-height: 34vh; padding: 8px 8px 8px 12px; }
   .cf-root, .cf-row { min-height: 40px; }
@@ -1841,7 +1841,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .cf-show .cf-show-lbl { display: inline; font-size: 13px; font-weight: 600; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* The More sheet starts with what you opened it for: no second app name, no second search box (the Search tab is right there). */
   .phone-sheet .brand { display: none; }
   .phone-sheet .side-search { min-height: 48px; font-size: 16px; }
@@ -1850,7 +1850,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .phone-sheet .sheet-cmd { margin-bottom: 8px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* Settings fills the phone (it was a small card with half the room and Done on top of the content). */
   .dialog.settings { position: fixed; inset: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; border: 0; padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(10px + env(safe-area-inset-bottom, 0px)); }
   .dialog.settings .set-body { flex: 1 1 auto; height: auto; max-height: none; min-height: 0; overflow-y: auto; padding-bottom: 12px; }
@@ -1864,14 +1864,14 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .seg-btn + .seg-btn { border-left: 1px solid var(--rule); }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .ed-head.more .ed-icon { display: inline-flex; flex-direction: row; align-items: center; height: 44px; }
   .ed-head.more .ed-phoneonly { padding: 7px 8px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .ed-head.more .ed-icon .ed-lbl-more { display: inline-block; text-align: left; word-spacing: normal; letter-spacing: normal; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .tree3d-tip { background: color-mix(in srgb, var(--sheet) 82%, transparent); border-radius: 8px; padding: 4px 8px; }
 }
 
@@ -1883,7 +1883,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 }
 
 /* The graph on a phone: tabs and buttons on one row, the search under them; the picture gets the room, the settings and the list are short strips. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .dialog.graphview { width: 100%; height: 100%; max-height: none; border-radius: 0; }
   .graphview .graph-head { flex-wrap: wrap; gap: 6px 8px; padding: 8px 10px; }
   .graphview .graph-tabs { flex: 1 1 auto; }
@@ -1906,13 +1906,13 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .graphview .graph-edge-info { left: 8px; right: 8px; top: auto; bottom: 8px; max-width: none; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* Messages sit above the tab bar, as wide as the screen allows, so they are readable and never cover the tabs. */
   .toasts { left: 12px; right: 12px; transform: none; bottom: calc(68px + env(safe-area-inset-bottom, 0px)); max-width: none; align-items: stretch; }
   .toast { width: 100%; justify-content: space-between; }
   .main-title p { white-space: normal; overflow: visible; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .graphview .graph-head { align-items: stretch; }
   .graphview .graph-tabs { flex: 1 1 0; min-width: 0; }
   .graphview .graph-tabs button { flex: 1; padding: 8px 4px; }
@@ -1921,17 +1921,17 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .graphview .graph-empty { top: auto; bottom: 64px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* Menus open as a sheet from the bottom edge (long ones, like a page card's, were cut off by the screen and hard to reach with a thumb). */
   .menu { left: 8px !important; right: 8px !important; top: auto !important; bottom: calc(8px + env(safe-area-inset-bottom, 0px)); max-width: none; min-width: 0; max-height: 72vh; border-radius: 16px; padding: 8px 6px; z-index: 250; box-shadow: 0 -6px 28px rgba(0, 0, 0, 0.28); animation: sheet-up 0.16s ease-out; }
   .menu-item { min-height: 48px; font-size: 15px; padding: 10px 12px; }
   .menu-head { padding: 8px 12px 4px; }
 }
 @media (prefers-reduced-motion: reduce) { .menu { animation: none; } }
-@media (max-width: 760px) { .graphview .graph-empty { top: 8px; bottom: auto; font-size: 12px; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .graphview .graph-empty { top: 8px; bottom: auto; font-size: 12px; } }
 
 /* Documents, spreadsheets and presentations on a phone. */
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* A document's paper is as wide as the screen (it was a fixed sheet cut off at the right edge). */
   .doc-scroll { padding: 10px 8px 24px; }
   .doc-paper { width: 100% !important; min-height: 70vh !important; padding: 18px 14px 40px; box-sizing: border-box; }
@@ -1949,7 +1949,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .slides-panel.phone:not(.open) { overflow: visible; }
   .slides-panel.phone .slides-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* While drawing, the page's own tools get out of the way of the drawing tools. */
   .ed-body:has(.draw-overlay) :is(.tools, .zoom, .fmt, .touch-dock, .multi-bar) { display: none; }
 }
@@ -1959,7 +1959,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 .menu-item.danger .menu-ico { color: inherit; }
 .menu-item:hover .menu-ico, .menu-item:focus .menu-ico { color: var(--ink); }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* The opened page header: a grid of picture tiles (the picture first, a short word under it), three to a row. */
   .ed-head.more :is(.ed-template, .ed-outline, .ed-space, .ed-size, .ed-history, .ed-export, .ed-archive, .ed-backlinks, .ed-phoneonly, .ed-addon, .ed-icon) {
     flex: 1 1 calc(33.333% - 6px); max-width: calc(33.333% - 4px); flex-direction: column; justify-content: center; align-items: center; gap: 5px;
@@ -1980,13 +1980,13 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .swatch-dot.big { width: 22px; height: 22px; border-width: 2px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* Sync and Select are pictures on a phone (the state of sync is its dot; the words stay in the tooltip and for screen readers). */
   .main .controls > .btn:not(.keep-lbl) .btn-lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .main .controls > .btn:not(.keep-lbl) { flex: 0 0 52px; min-width: 52px; position: relative; }
   .main .controls select.field { flex: 1 1 120px; }
 }
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .ed-head.more .btn:is(.ed-template, .ed-outline, .ed-space, .ed-size, .ed-history, .ed-export, .ed-archive, .ed-backlinks, .ed-phoneonly, .ed-addon),
   .ed-head.more .icon-btn.ed-icon { font-size: 12px; font-weight: 500; border: 1px solid var(--rule); background: var(--sheet); width: auto; }
   .ed-head.more .btn:is(.ed-template, .ed-outline, .ed-space, .ed-size, .ed-history, .ed-export, .ed-archive, .ed-backlinks, .ed-phoneonly, .ed-addon):active { background: var(--accent-soft); }
@@ -1995,7 +1995,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 /* The laptop keeps words in its menus and settings buttons; the pictures beside them are for touch screens and narrow windows (the phone's way of reading). */
 .menu-ico { display: none; }
 .dialog.settings .row.start .btn > svg { display: none; }
-@media (pointer: coarse), (max-width: 760px) {
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .menu-ico { display: inline-grid; }
   .dialog.settings .row.start .btn > svg { display: inline-block; }
 }
@@ -2006,7 +2006,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 @media (pointer: coarse) { .cf-card-more { opacity: 1; width: 36px; height: 36px; } }
 
 .paste-bar { position: fixed; right: 24px; bottom: 18px; z-index: 30; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid var(--rule); border-radius: 12px; background: var(--sheet); box-shadow: 0 6px 24px rgba(0,0,0,.18); }
-@media (pointer: coarse), (max-width: 760px) { .paste-bar { right: 12px; left: 12px; justify-content: space-between; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .paste-bar { right: 12px; left: 12px; justify-content: space-between; bottom: calc(76px + env(safe-area-inset-bottom, 0px)); } }
 
 /* ---------- Scripts ---------- */
 .sc-screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: var(--paper, #e8ebef); }
@@ -2061,7 +2061,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 .sc-empty { color: var(--graphite); font-size: 12px; padding: 6px; }
 .sc-sum { display: flex; flex-wrap: wrap; gap: 4px 12px; padding: 8px 10px; border-top: 1px solid var(--rule); font-size: 12px; color: var(--graphite); }
 .sc-sum small { flex-basis: 100%; }
-@media (pointer: coarse), (max-width: 760px) {
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .sc-bar { padding: 4px 8px; gap: 6px; }
   .sc-format .sc-lbl, .sc-types .sc-lbl, .sc-navtoggle .sc-lbl { display: none; }
   .sc-ico { display: inline-flex; }
@@ -2092,18 +2092,18 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 .side-manage { margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--rule); }
 .side-manage .nav-item { color: var(--graphite); }
 .side-manage .nav-item[aria-current='true'] { color: var(--ink); }
-@media (pointer: coarse), (max-width: 760px) { .side-new { display: none; } }
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .side-new { display: none; } }
 
 .start-tiles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 22px 0 6px; }
 .start-or { font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--graphite); width: 100%; }
 .start-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; width: 112px; height: 84px; border: 1px solid var(--rule); border-radius: 12px; background: var(--sheet); color: var(--ink); font: inherit; font-size: 13px; cursor: pointer; transition: border-color .12s, transform .12s; }
 .start-tile:hover { border-color: var(--accent); transform: translateY(-1px); }
 .start-tile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (pointer: coarse), (max-width: 760px) { .start-tile { width: calc(50% - 5px); height: 72px; } }
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .start-tile { width: calc(50% - 5px); height: 72px; } }
 
 /* The header's controls in two groups: what the page is (group, tags, links), then what to do with it (outline, 3D, history, export…). */
 .ed-sep { width: 1px; height: 22px; background: var(--rule); flex: none; margin: 0 4px; }
-@media (pointer: coarse), (max-width: 760px) { .ed-sep { display: none; } }
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .ed-sep { display: none; } }
 
 /* Phone: New is the middle tab (always in the thumb's reach, never over the content). */
 .phone-new { position: relative; color: var(--ink); }
@@ -2112,7 +2112,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 .phone-new:disabled { opacity: .4; }
 
 /* Phone: finger-sized targets for the small controls the audit found (cards screen, workspace chip, tag chips, menus). */
-@media (pointer: coarse), (max-width: 760px) {
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .ws-switch.ws-toolbar { min-height: 40px; }
   .section-twist, .section-act { min-width: 38px; height: 38px; }
   .section-name { min-height: 38px; }
@@ -2127,7 +2127,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .cd-link-chip { min-height: 38px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   /* Cards: the sort box on its own row, then "New folder" and "New card" side by side with their whole words. */
   .cf-main .controls { flex-wrap: wrap; gap: 8px; }
   .cf-main .controls select.field { flex: 1 1 100%; }
@@ -2136,7 +2136,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 
 .today-strip { margin-top: 18px; }
 
-@media (pointer: coarse), (max-width: 760px) {
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .ld-name { min-height: 40px; }
   .outline-item { min-height: 40px; }
   .book-toc-row { min-height: 40px; }
@@ -2145,12 +2145,12 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   input[type='checkbox'] { width: 22px; height: 22px; }
 }
 
-@media (pointer: coarse), (max-width: 760px) {
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .color-field input[type='color'] { width: 44px; height: 40px; }
   .phone-sheet .ws-side { min-height: 44px; }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
   .phone-sheet .sidebar { gap: 12px; padding-top: 6px; }
   .phone-sheet .ws-drops:empty { display: none; }
 }
@@ -2164,7 +2164,7 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 .sort-wrap { display: inline-flex; align-items: center; gap: 6px; color: var(--graphite); font-size: 13px; }
 .sort-wrap .sort-lbl { font-weight: 600; }
 .tool-sep { width: 1px; align-self: stretch; margin: 4px 2px; background: var(--rule); }
-@media (min-width: 761px) {
+@media (min-width: 761px) and (not ((pointer: coarse) and (max-height: 520px))) {
   .main > .lib-head:first-child { position: sticky; top: -26px; z-index: 6; background: var(--sheet); padding: 26px 0 10px; margin-top: -26px; margin-bottom: 6px; border-bottom: 1px solid transparent; align-items: center; }
   .lib-head .controls { flex-wrap: nowrap; gap: 8px; }
   .lib-head .search-wrap { min-width: 280px; flex: 1 1 280px; }
@@ -2174,9 +2174,9 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
   .side-sync .sync-btn:hover { background: var(--hover); color: var(--ink); }
   .side-sync .sync-btn .sync-dot { margin-left: auto; }
 }
-@media (max-width: 760px) { .side-sync, .tool-sep, .sort-wrap .sort-lbl { display: none; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .side-sync, .tool-sep, .sort-wrap .sort-lbl { display: none; } }
 
-@media (max-width: 760px) { .sort-wrap { display: contents; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .sort-wrap { display: contents; } }
 
 /* Settings → General on Android: adding home screen widgets */
 .hw-section h3 { margin: 18px 0 4px; font-size: 15px; }
@@ -2188,35 +2188,35 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 
 /* Page header (laptop): the three things you reach for often keep their words; the rest is under ⋯. */
 .ed-pagemenu { flex: none; }
-@media (max-width: 760px) { .ed-pagemenu { display: none; } }
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .ed-pagemenu { display: none; } }
 @media (min-width: 1200px) {
   .ed-head .ed-outline .ed-lbl, .ed-head .ed-history .ed-lbl, .ed-head .ed-export .ed-lbl { display: inline; }
 }
 
-@media (min-width: 761px) { .lib-head { align-items: center; } }
+@media (min-width: 761px) and (not ((pointer: coarse) and (max-height: 520px))) { .lib-head { align-items: center; } }
 
 /* Page header (laptop): the save state stays at the right however many tags there are, and a long tag list scrolls inside its box. */
 .ed-head .status { margin-left: auto; }
-@media (min-width: 761px) {
+@media (min-width: 761px) and (not ((pointer: coarse) and (max-height: 520px))) {
   .tags-ed { flex-wrap: nowrap; overflow: hidden; max-width: 300px; }
   .tags-ed .chip { flex: none; }
 }
 /* Drawing: Done sits beside the menu button, clear of Excalidraw's library button at the top right. */
-@media (min-width: 761px) { .draw-done { right: auto; left: 64px; } }
+@media (min-width: 761px) and (not ((pointer: coarse) and (max-height: 520px))) { .draw-done { right: auto; left: 64px; } }
 
 /* Sidebar (laptop): Sync and Settings stay in view at the bottom however long the list above is. */
-@media (min-width: 761px) {
+@media (min-width: 761px) and (not ((pointer: coarse) and (max-height: 520px))) {
   .side-bottom { position: sticky; bottom: -16px; margin-top: auto; padding: 8px 0 16px; background: var(--desk); border-top: 1px solid var(--rule); z-index: 3; display: flex; flex-direction: column; gap: 2px; }
   .side-bottom .side-foot { margin-top: 6px; }
 }
-@media (min-width: 761px) and (max-height: 820px) {
+@media (min-width: 761px) and (not ((pointer: coarse) and (max-height: 520px))) and (max-height: 820px) {
   .sidebar { gap: 14px; }
   .sidebar .side-section[aria-label="Recent"] .side-page:nth-of-type(n+5) { display: none; }
 }
 
-@media (min-width: 761px) and (max-height: 760px) { .side-bottom .side-foot { display: none; } }
+@media (min-width: 761px) and (not ((pointer: coarse) and (max-height: 520px))) and (max-height: 760px) { .side-bottom .side-foot { display: none; } }
 
-@media (min-width: 761px) {
+@media (min-width: 761px) and (not ((pointer: coarse) and (max-height: 520px))) {
   .side-bottom .side-settings { margin: 0 10px; width: calc(100% - 20px); display: flex; align-items: center; gap: 8px; }
   .side-bottom .side-sync { padding: 0 10px; }
   .side-bottom .side-sync .sync-btn { padding: 6px 10px; font-size: 14px; font-weight: 400; min-height: 0; border-radius: 6px; gap: 8px; }
@@ -2229,3 +2229,10 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 /* A widget window is small: no corner map over the page it shows. */
 .widget .minimap { display: none; }
 .hw-tip { margin: 10px 0 0 !important; font-size: 12.5px !important; }
+
+/* A reminder bell on a list item: hidden until the item is hovered or has a reminder; always there on touch. */
+.ci-bell { flex: none; margin-top: 1px; padding: 3px; border: 0; border-radius: 6px; background: none; color: var(--graphite); opacity: 0; cursor: pointer; line-height: 0; }
+.ci:hover .ci-bell, .ci-bell:focus-visible, .ci-bell.on { opacity: 0.85; }
+.ci-bell.on { color: var(--accent); }
+.ci-bell:hover { background: var(--hover); }
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .ci-bell { opacity: 0.6; padding: 8px; } .ci-bell.on { opacity: 1; } }

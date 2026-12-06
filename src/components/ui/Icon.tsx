@@ -103,6 +103,26 @@ const PATHS = {
       <path d="M3 8.5h14M7 3v3M13 3v3" />
     </>
   ),
+  widget: (
+    <>
+      <rect x="3.5" y="3.5" width="5.5" height="5.5" rx="1.3" />
+      <rect x="11" y="3.5" width="5.5" height="5.5" rx="1.3" />
+      <rect x="3.5" y="11" width="5.5" height="5.5" rx="1.3" />
+      <path d="M13.8 11v5.5M11 13.8h5.5" />
+    </>
+  ),
+  bell: (
+    <>
+      <path d="M5 14.5V9a5 5 0 0110 0v5.5l1.2 1.5H3.8z" />
+      <path d="M8.3 17.5a1.8 1.8 0 003.4 0" />
+    </>
+  ),
+  repeat: (
+    <>
+      <path d="M4 9.5V8a3 3 0 013-3h8.5M13.5 2.5L16 5l-2.5 2.5" />
+      <path d="M16 10.5V12a3 3 0 01-3 3H4.5M6.5 17.5L4 15l2.5-2.5" />
+    </>
+  ),
   today: (
     <>
       <rect x="3" y="4.5" width="14" height="12.5" rx="1.8" />

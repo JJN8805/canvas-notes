@@ -8,6 +8,7 @@ import type { Block, Page } from '../types';
 import { cleanHeader, cleanStyle, legacyNote } from './note';
 import { cleanLinks } from './boxLinks';
 import { newId } from './util';
+import { cleanRemind, cleanRepeat } from './repeat';
 import { isScriptFormat } from './script/model';
 
 const isObj = (v: unknown): v is Record<string, unknown> => !!v && typeof v === 'object' && !Array.isArray(v);
@@ -16,7 +17,11 @@ const text = (v: unknown) => (typeof v === 'string' ? v : '');
 
 function cleanItems(v: unknown) {
   if (!Array.isArray(v)) return [];
-  return v.filter(isObj).map((i) => ({ ...i, id: typeof i.id === 'string' && i.id ? i.id : newId(), text: text(i.text), done: i.done === true }));
+  return v.filter(isObj).map((i) => {
+    const { remind, ...rest } = i;
+    const r = cleanRemind(remind);
+    return { ...rest, id: typeof i.id === 'string' && i.id ? i.id : newId(), text: text(i.text), done: i.done === true, ...(r ? { remind: r } : {}) };
+  });
 }
 
 function cleanRows(v: unknown): string[][] {
@@ -76,6 +81,12 @@ export function cleanBlock(raw: unknown): Block | null {
       if (b.track !== undefined) {
         const t = b.track;
         if (!(isObj(t) && typeof t.start === 'string' && typeof t.day === 'string' && isObj(t.log) && isObj(t.first))) delete out.track;
+      }
+      // a repeat rule that isn't whole means the list just doesn't clear itself
+      if (b.repeat !== undefined) {
+        const r = cleanRepeat(b.repeat);
+        if (r) out.repeat = r;
+        else delete out.repeat;
       }
       break;
     case 'table':

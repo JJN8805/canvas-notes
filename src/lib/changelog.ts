@@ -9,6 +9,19 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '0.6.0',
+    date: '2026-12-06',
+    title: 'Lists that clear themselves, and reminders',
+    items: [
+      'A checklist can clear itself in a loop: every day, week, month or N days, at a time you choose. Each finished period is logged first (how much was done), and the Attendance page of a repeating list shows a row per period with rate and streaks.',
+      'Reminders on list items (the bell): 9am, tomorrow 8am, a date, or day 3 of every period. On the Android phone they show as notifications with Done and Snooze buttons, even with the app closed, and a repeating list shows unticked on its widget when its period ends.',
+      'A tick made on a widget after a period ended counts in the new period; the old one is logged with what was ticked until then.',
+      'Android: a checklist or note box has a Widget button that makes a home screen widget for that very box. The Quick note widget now takes a title, a page to put the note on, and can make a checklist (one item per line).',
+      'A phone turned on its side now gets the phone layout (bottom tabs, the whole toolbar) instead of a clipped laptop layout.',
+      'Android: new permissions for notifications, exact alarms and restart (to set alarms again). Settings → General → Reminders shows the state.',
+    ],
+  },
+  {
     version: '0.5.4',
     date: '2026-12-02',
     title: 'Home screen widgets, checked on a real phone',

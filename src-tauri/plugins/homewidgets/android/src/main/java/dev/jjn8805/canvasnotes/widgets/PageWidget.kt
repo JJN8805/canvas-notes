@@ -18,14 +18,15 @@ class PageWidget : AppWidgetProvider() {
     companion object {
         fun draw(c: Context, m: AppWidgetManager, id: Int) {
             val chosen = Store.chosen(c, id)
-            val page = chosen?.let { Store.page(c, it) }
+            // A chosen id with a bar in it is one note box (`pageId|blockId`), otherwise a whole page.
+            val page = chosen?.let { if (it.contains('|')) Store.note(c, it) else Store.page(c, it) }
             val v = RemoteViews(c.packageName, R.layout.cnw_page)
             v.setTextViewText(R.id.cnw_page_title, page?.optString("title") ?: c.getString(R.string.widget_page_name))
             v.setTextViewText(
                 R.id.cnw_page_text,
                 page?.optString("text")?.ifEmpty { c.getString(R.string.widget_page_empty) } ?: c.getString(R.string.widget_page_missing),
             )
-            val open = Widgets.open(c, if (page != null) chosen else null, "page-$id")
+            val open = Widgets.open(c, if (page != null) chosen?.substringBefore('|') else null, "page-$id")
             v.setOnClickPendingIntent(R.id.cnw_page_title, open)
             v.setOnClickPendingIntent(R.id.cnw_page_text, open)
             v.setOnClickPendingIntent(R.id.cnw_change, Widgets.choose(c, id))

@@ -1,4 +1,4 @@
-import { addHomeWidget, useHomeWidgets, type WidgetKind } from '../../store/homeWidgets';
+import { addHomeWidget, ensureNotifications, openNotificationSettings, useHomeWidgets, type WidgetKind } from '../../store/homeWidgets';
 import { useFeature } from '../../store/features';
 import { Icon, type IconName } from './Icon';
 
@@ -11,6 +11,8 @@ const WIDGETS: { kind: WidgetKind; icon: IconName; label: string; about: string 
 /** Settings → General on an Android phone: put a widget on the home screen. */
 export function HomeWidgetsSection() {
   const available = useHomeWidgets((s) => s.available);
+  const notifications = useHomeWidgets((s) => s.notifications);
+  const exact = useHomeWidgets((s) => s.exact);
   const on = useFeature('widgets');
   if (!available || !on) return null;
   return (
@@ -28,6 +30,30 @@ export function HomeWidgetsSection() {
           </button>
         ))}
       </div>
+      <h3>Reminders</h3>
+      <p>
+        A bell on a to-do item shows a notification at the time you choose, even with the app closed, with <strong>Done</strong> and <strong>Snooze</strong> buttons. The phone is told about the next two weeks each time you open the app.
+      </p>
+      {notifications ? (
+        <p className="hw-tip">{exact ? 'Notifications are allowed.' : 'Notifications are allowed. Android may show a reminder a few minutes late; to make them exact, allow “Alarms & reminders” for Canvas Notes in the phone’s app settings.'}</p>
+      ) : (
+        <div className="hw-list">
+          <button className="hw-add" onClick={() => void ensureNotifications()}>
+            <Icon name="bell" size={22} />
+            <span>
+              <strong>Allow notifications</strong>
+              <small>Reminders cannot show until you do.</small>
+            </span>
+          </button>
+          <button className="hw-add" onClick={() => void openNotificationSettings()}>
+            <Icon name="settings" size={22} />
+            <span>
+              <strong>Open the phone’s notification settings</strong>
+              <small>If Android no longer asks, turn Canvas Notes on there.</small>
+            </span>
+          </button>
+        </div>
+      )}
       <p className="hw-tip">If a button does nothing, long-press an empty spot on your home screen, choose Widgets, then Canvas Notes. Some phones also ask you to allow Canvas Notes to add home screen shortcuts (in the phone's app permissions).</p>
     </section>
   );

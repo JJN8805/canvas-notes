@@ -8,6 +8,10 @@ import { blockActionsFor, useAddons } from '../../addons/store';
 import { memo, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 import { ResizeHandles } from './ResizeHandles';
 import { NOTE_STYLES, type NoteBlock, type NoteColor, type NoteStyle, type TableBlock } from '../../types';
+import { describeRepeat } from '../../lib/attendance';
+import { widgetKindOf } from '../../lib/homeWidgets';
+import { addBoxWidget, useHomeWidgets } from '../../store/homeWidgets';
+import { chooseRepeat } from '../../store/repeat';
 import { duplicateBlocks, ensureAttendancePage, setColor, setTracking, updateBlock } from '../../store/notes';
 import { layerMenu } from './layerMenu';
 import { branchFrom, deleteWithUndo } from './actions';
@@ -106,6 +110,8 @@ export const BlockFrame = memo(function BlockFrame({
 function BlockBar({ block }: { block: NonFrameBlock }) {
   const { pageId, startMove } = useCanvasCtx();
   const canPin = useWidgetsAvailable();
+  const phoneWidgets = useHomeWidgets((st) => st.available) && useFeature('widgets');
+  const widgetKind = widgetKindOf(block);
   const linksOn = useFeature('links');
   const btn = (label: string, content: ReactNode, run: () => void) => (
     <button
@@ -232,7 +238,21 @@ function BlockBar({ block }: { block: NonFrameBlock }) {
         ).then((ok) => ok && setTracking(pageId, block.id, false));
       }),
     );
-    if (block.track) {
+    extra.push(
+      <button
+        key="repeat"
+        aria-label="Clear this list on a schedule"
+        title={block.repeat ? `Clears ${describeRepeat(block.repeat)}` : 'Clear this list on a schedule (every day, week, month or N days)'}
+        onPointerDown={(e) => e.stopPropagation()}
+        onClick={(e) => {
+          e.stopPropagation();
+          chooseRepeat(e.currentTarget, pageId, block);
+        }}
+      >
+        {pic('repeat', block.repeat ? 'Repeats ✓' : 'Repeat', !!block.repeat)}
+      </button>,
+    );
+    if (block.track || block.repeat) {
       extra.push(
         btn('Open the attendance page', pic('calendar', 'Attendance'), () => {
           const id = ensureAttendancePage(pageId, block.id);
@@ -264,6 +284,7 @@ function BlockBar({ block }: { block: NonFrameBlock }) {
         <span className="swatch-dot" style={{ background: block.tint ? noteVar(block.tint) : 'transparent' }} />
       </button>
       {canPin && btn('Pin to desktop', icon('pin'), () => void pinBlock(pageId, block))}
+      {phoneWidgets && widgetKind && btn('Make a home screen widget', pic('widget', 'Widget'), () => void addBoxWidget(pageId, block.id, widgetKind))}
       <button
         aria-label="Layer"
         title="Layer: forward, backward, over the drawing"

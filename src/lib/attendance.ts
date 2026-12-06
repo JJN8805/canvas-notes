@@ -6,6 +6,7 @@
 import type { Block, ChecklistBlock, ChecklistTrack, ImageBlock, Page, TableBlock } from '../types';
 import { addDays, dailyTitle } from './daily';
 import { fingerprint, heatmapSvg, heatWindow, type Level } from './heatmap';
+import { periodStats } from './repeat';
 
 /** Ids of the blocks the app writes on an attendance page start with this; anything else on the page is the user's own. */
 export const ATT_PREFIX = 'att-';
@@ -147,6 +148,7 @@ export interface AttendanceContent {
  */
 export function attendanceBlocks(source: ChecklistBlock, link: { pageId: string; blockId: string }, pageTitle: string, today: string): AttendanceContent {
   const t = source.track;
+  if (!t && source.repeat) return { blocks: periodBlocks(source, link, pageTitle), svgs: {} };
   if (!t) return { blocks: [], svgs: {} };
   const blocks: Block[] = [];
   const svgs: Record<string, string> = {};
@@ -193,6 +195,34 @@ export function attendanceBlocks(source: ChecklistBlock, link: { pageId: string;
     rowH = Math.max(rowH, p.h);
   }
   return { blocks, svgs };
+}
+
+/** The period page is narrow on purpose: it must fit a phone's width at its starting zoom (about 780 canvas pixels). */
+const PERIOD_X = 48;
+const PERIOD_W = 640;
+const EVERY_WORD = { days: 'day', weeks: 'week', months: 'month' } as const;
+/** How a repeat rule reads in a sentence: "every day", "every 3 weeks". */
+export const describeRepeat = (r: { every: 'days' | 'weeks' | 'months'; n: number; at: string }) => `every ${r.n === 1 ? '' : r.n + ' '}${EVERY_WORD[r.every]}${r.n === 1 ? '' : 's'} at ${r.at}`;
+
+/**
+ * The attendance page of a list that clears itself every period (not tracked day by day): a short intro and one table row per
+ * finished period, newest first, then the totals. The ids are the same `att-` ones, so the page is rewritten the same way.
+ */
+function periodBlocks(source: ChecklistBlock, link: { pageId: string; blockId: string }, pageTitle: string): Block[] {
+  const r = source.repeat!;
+  const st = periodStats(r.log);
+  const rows: string[][] = [
+    ['Period starting', 'Done', 'Of', 'Rate'],
+    ...[...r.log].reverse().slice(0, 200).map((e) => [dailyTitle(e.start), String(e.done), String(e.total), e.total ? `${Math.round((e.done / e.total) * 100)}%` : '–']),
+  ];
+  const summary = `${st.periods} finished period${st.periods === 1 ? '' : 's'}, ${st.complete} complete (${Math.round(st.rate * 100)}% of items done). Streak ${st.streak}, best ${st.best}.`;
+  return [
+    {
+      id: ATT_PREFIX + 'title', type: 'note', style: 'text', x: PERIOD_X, y: 48, w: PERIOD_W, h: 40, z: 1,
+      html: `<h1>${esc(attendanceTitle(pageTitle))}</h1><p>The list clears itself ${esc(describeRepeat(r))}. Each finished period is logged here with how much of it you did. ${esc(summary)}</p>`,
+    },
+    { id: SUMMARY_ID, type: 'table', x: PERIOD_X, y: 232, w: PERIOD_W, h: 72, z: 2, rows, attendance: link },
+  ] as unknown as Block[];
 }
 
 /**

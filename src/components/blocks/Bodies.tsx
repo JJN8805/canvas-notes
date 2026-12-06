@@ -9,6 +9,9 @@ import { newId } from '../../lib/util';
 import { dropIndex, moveItem } from '../../lib/reorder';
 import { useCanvas } from '../../store/canvas';
 import { Picture } from './Picture';
+import { Icon } from '../ui/Icon';
+import { describeReminder } from '../../lib/repeat';
+import { chooseReminder } from '../../store/repeat';
 import { useImageUrl } from '../../lib/useImageUrl';
 import { AutoTextarea } from '../ui/AutoTextarea';
 import { useCanvasCtx } from '../editor/context';
@@ -167,6 +170,21 @@ export function ChecklistBody({ block }: { block: ChecklistBlock }) {
               }
             }}
           />
+          {it.text.trim() && (
+            <button
+              type="button"
+              className={'ci-bell' + (it.remind ? ' on' : '')}
+              aria-label={it.remind ? `Reminder ${describeReminder(it.remind)}` : 'Remind me about this'}
+              title={it.remind ? `Reminder ${describeReminder(it.remind)}` : 'Remind me about this'}
+              onPointerDown={(e) => e.stopPropagation()}
+              onClick={(e) => {
+                e.stopPropagation();
+                chooseReminder(e.currentTarget, pageId, block, it.id);
+              }}
+            >
+              <Icon name="bell" size={14} />
+            </button>
+          )}
         </div>
         </Fragment>
       ))}
