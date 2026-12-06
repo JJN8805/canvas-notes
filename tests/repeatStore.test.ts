@@ -71,6 +71,21 @@ describe('copying a repeating list', () => {
 });
 
 describe('the attendance page of a repeating list', () => {
+  it('updates itself when a period closes', async () => {
+    const p = pageWithList();
+    setRepeat(p.id, 'c1', startRepeat('days', 1, '05:00', new Date(Date.now() - 3 * 86_400_000)));
+    const id = ensureAttendancePage(p.id, 'c1')!;
+    await refreshAttendanceOnce(id);
+    const rowsOf = () => {
+      const t = st().pages[id].blocks.find((b) => b.type === 'table');
+      return t && t.type === 'table' ? t.rows.length : 0;
+    };
+    const before = rowsOf(); // only the header: nothing has closed yet
+    expect(closeDuePeriods()).toBe(1);
+    await new Promise((r) => setTimeout(r, 900)); // the page rewrites itself a moment after the change
+    expect(rowsOf()).toBeGreaterThan(before);
+  });
+
   it('is made with one row per finished period', async () => {
     const p = pageWithList();
     setRepeat(p.id, 'c1', startRepeat('days', 1, '05:00', new Date(Date.now() - 3 * 86_400_000)));

@@ -212,8 +212,9 @@ function BlockBar({ block }: { block: NonFrameBlock }) {
     );
   }
   if (block.type === 'checklist') {
-    // A tracked list keeps its items (their history is kept per item), so it has no "Clear done".
-    if (!block.track) {
+    // A tracked list keeps its items (their history is kept per item), and a list that clears itself every period needs them next time
+    // too (clearing the done ones would delete the very items it repeats), so neither has "Clear done".
+    if (!block.track && !block.repeat) {
       extra.push(
         btn('Clear completed', pic('eraser', 'Clear done'), () =>
           updateBlock(pageId, block.id, (b) => {

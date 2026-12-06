@@ -65,6 +65,7 @@ await page.keyboard.press('Enter');
 await page.waitForTimeout(400);
 await box.hover({ force: true });
 check('the bar now says it repeats', (await bar.locator('button[aria-label="Clear this list on a schedule"]').getAttribute('title')).includes('every day at 05:30'));
+check('a list that clears itself has no "Clear done" (it would delete the items it repeats)', (await bar.locator('button[aria-label="Clear completed"]').count()) === 0);
 check('an attendance button appears for it', (await bar.locator('button[aria-label="Open the attendance page"]').count()) === 1);
 
 // a reminder

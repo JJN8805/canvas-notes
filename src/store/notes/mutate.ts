@@ -53,7 +53,7 @@ export function mutatePage(
     bumpHistory();
   }
   markDirty(id);
-  if (after.blocks !== before.blocks && after.blocks.some((b) => b.type === 'checklist' && b.track)) refreshAttendanceSoon(id);
+  if (after.blocks !== before.blocks && after.blocks.some((b) => b.type === 'checklist' && (b.track || b.repeat))) refreshAttendanceSoon(id);
 }
 
 /** Replaces the page's drawing (null = nothing drawn). Excalidraw keeps its own undo while draw mode is open. */
