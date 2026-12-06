@@ -92,6 +92,7 @@ export function chooseReminder(anchor: HTMLElement, pageId: string, block: Check
           const r = parseReminder(v, repeating);
           if (!r) return void toast('I could not read that. Try 9am, 17:30, tomorrow 8am or day 3 9am.');
           setReminder(pageId, block.id, itemId, r);
+          // loaded when needed: it is a heavy module and only an Android phone has anything to do with it
           void import('./homeWidgets').then((m) => m.ensureNotifications());
           toast(`Reminder set ${describeReminder(r)}. On the phone it appears as a notification, even with the app closed.`);
         }),
