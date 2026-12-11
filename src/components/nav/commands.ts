@@ -65,6 +65,7 @@ export function buildCommands(): Command[] {
   const onPage = route.name === 'page' ? route.id : null;
   const list: Command[] = [
     { id: 'new-page', icon: 'plus', title: 'New page', run: openNewPage },
+    { id: 'quick-note', feature: 'canvas', icon: 'edit', title: 'Quick note', keys: `${MOD_LABEL}+Alt+N`, run: () => void quickCaptureFlow() },
     { id: 'today', feature: 'journal', icon: 'today', title: 'Open today in the journal', keys: 'Ctrl+Alt+D', run: () => openJournal(dateKey()) },
     { id: 'journal', feature: 'journal', icon: 'book', title: 'Open the journal', run: () => openJournal() },
     { id: 'weekly', feature: 'journal', icon: 'calendar', title: 'Review my week…', run: () => openWeekly(route.name === 'library' ? useJournal.getState().date : dateKey()) },

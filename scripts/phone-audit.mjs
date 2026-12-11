@@ -296,7 +296,7 @@ await audit('page: zoom value tapped');
 await closeAny();
 // graph and outline from the palette
 await page.locator('.ed-more').tap();
-await page.locator('.ed-head.more .ed-phoneonly:has-text("Commands")').first().tap().catch(() => {});
+await page.locator('.ed-head.more .ed-phoneonly:has-text("All actions")').first().tap().catch(() => {});
 await audit('page: command list');
 await page.fill('.palette input', 'graph').catch(() => {});
 await page.keyboard.press('Enter').catch(() => {});

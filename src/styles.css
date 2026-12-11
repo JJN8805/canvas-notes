@@ -2241,3 +2241,24 @@ span.note-title { display: flex; align-items: center; overflow: hidden; white-sp
 /* Settings → General → Reminders on this computer */
 .dr-switch { display: flex; align-items: center; gap: 10px; margin: 6px 0 10px; font-size: 14px; cursor: pointer; }
 .dr-switch input { width: 18px; height: 18px; accent-color: var(--accent); }
+
+/* Search (Ctrl+K): headings between kinds of result, and the line that shows where the words were found. */
+.palette-group { padding: 10px 10px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--graphite); }
+.palette-sub { display: block; margin-top: 2px; font-size: 12px; color: var(--graphite); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.palette-row { align-items: center; }
+
+/* Back and Forward in the page header (a phone has its own back gesture). */
+.nav-trail { display: inline-flex; gap: 0; flex: none; }
+.ed-head .btn.nav-step { padding: 6px; min-width: 0; }
+.nav-step:disabled { opacity: 0.3; cursor: default; }
+.nav-fwd svg { transform: scaleX(-1); }
+@media (pointer: coarse), (max-width: 760px), (pointer: coarse) and (max-height: 520px) { .nav-trail { display: none; } }
+
+/* The opened page header on a phone: the tiles start on their own line, so the title keeps its place in the first one. */
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
+  .ed-head.more::after { content: ''; order: 4; flex-basis: 100%; height: 0; }
+  .phone-sheet .sheet-cmd { margin-top: 10px; }
+}
+@media (max-width: 760px), (pointer: coarse) and (max-height: 520px) {
+  .palette-sub { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+}

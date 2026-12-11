@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Filter, Group } from '../../types';
-import { searchPages } from '../../lib/search';
+import { forgivingSearch } from '../../lib/quickSearch';
 import { listedPages } from '../../lib/pages';
 import { setFilter, setQuery, setSort, useNotes } from '../../store/notes';
 import { groupPath, withDescendants } from '../../lib/groups';
@@ -149,7 +149,7 @@ export function Library() {
       if (filter.kind === 'tag' && !p.tags.includes(filter.tag)) return false;
       return true;
     });
-    const out = searchPages(inView, query, groups);
+    const out = forgivingSearch(inView, query, groups);
     if (sort === 'title') out.sort((a, b) => (a.title || 'Untitled').localeCompare(b.title || 'Untitled'));
     else if (sort === 'created') out.sort((a, b) => b.created - a.created);
     else out.sort((a, b) => b.updated - a.updated);

@@ -35,7 +35,9 @@ export async function captureTo(workspace: string, text: string, options: Captur
     await storage.savePage(page);
   }
   await refreshFromDisk();
-  const where = inbox && inbox.title.trim() !== INBOX_TITLE ? `“${inbox.title.trim() || 'Untitled'}”` : `${INBOX_TITLE} in ${workspaceName(target)}`;
+  // The workspace is only worth naming when there is more than one.
+  const many = get().workspaces.length > 0;
+  const where = inbox && inbox.title.trim() !== INBOX_TITLE ? `“${inbox.title.trim() || 'Untitled'}”` : `${INBOX_TITLE}${many ? ` in ${workspaceName(target)}` : ''}`;
   toast(`Added to ${where}`, target === (get().workspace ?? '') ? { label: 'Open', run: () => void import('./workspaces').then((m) => m.openPageAnywhere(id)) } : undefined);
   return id;
 }

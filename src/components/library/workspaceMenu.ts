@@ -17,7 +17,8 @@ const openId = () => get().workspace ?? MAIN;
 
 /** Asks for a thought and drops it into a workspace's Inbox page (the open one when none is given), without leaving what you are doing. */
 export async function quickCaptureFlow(workspace = openId()): Promise<void> {
-  const text = await ask({ title: `Quick note to ${all().find((w) => w.id === workspace)?.name ?? 'Inbox'}`, okLabel: 'Add to Inbox', placeholder: 'A thought, a to-do, a link…', text: 'It is added as a sticky note on the Inbox page of that workspace (made the first time).' });
+  const name = all().length > 1 ? ` in ${all().find((w) => w.id === workspace)?.name ?? 'Main'}` : '';
+  const text = await ask({ title: 'Quick note', okLabel: 'Save note', placeholder: 'A thought, a to-do, a link…', text: `Just write. It is saved to your Inbox page${name}, and you can sort it later.` });
   if (text !== null) await captureTo(workspace, text);
 }
 

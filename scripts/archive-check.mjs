@@ -70,7 +70,7 @@ await page.keyboard.press('Control+k');
 await page.waitForSelector('.palette');
 await page.fill('.palette input', 'Plan');
 await page.waitForTimeout(200);
-check('and the quick switcher no longer finds it', (await page.locator('.palette-row:has-text("Plan")').count()) === 0);
+check('and the quick switcher no longer finds it', (await page.locator('.palette-row:has-text("Plan"):not(:has-text("New page called")):not(:has-text("as a quick note"))').count()) === 0);
 await page.keyboard.press('Escape');
 
 /* ---- the Archive screen ---- */

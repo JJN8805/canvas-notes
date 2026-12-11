@@ -40,6 +40,8 @@ so the rules below lean on well-established usability findings and use the app r
 
 ## The rules
 
+- **Capture before organising.** The first thing offered is **Quick note**: it asks only for the words. Filing comes later.
+- **One search box finds and does.** Ctrl+K looks inside pages (forgiving typos) and runs actions, so nobody has to know which shortcut does what.
 - **Make things from one place.** The **New** button (sidebar on a laptop, the raised middle tab on a phone) lists everything that
   can be made, in the order people think of it: page, card, today's journal, then *Write or build* (document, spreadsheet,
   presentation, script), then group. `components/library/createMenu.ts` is the only list; a new kind of thing goes there.

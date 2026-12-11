@@ -328,7 +328,7 @@ export function Canvas({ pageId }: { pageId: string }) {
     setView({ zoom: f.zoom, left: f.x * f.zoom, top: f.y * f.zoom });
   }, [setView]);
 
-  /** On a phone a page opens at a readable size, fitted to the screen's width, from the top left of what is on it (not at 100% with most of it off screen). */
+  /** On a phone a page opens at a readable size, fitted to the width of what is on it (an empty page: to its sheet), from the top left, not at 100% with most of it off screen. */
   const startOnPhone = useCallback(() => {
     const v = viewportRef.current;
     if (!v || !matchMedia(PHONE_QUERY).matches || !v.clientWidth) return;
@@ -336,7 +336,8 @@ export function Canvas({ pageId }: { pageId: string }) {
     const ink = liveDrawing(drawingRef.current);
     if (ink) boxes.push(ink);
     const sh = sheetRef.current;
-    const content = sh ? { minX: sh.x, minY: sh.y, maxX: sh.x + sh.w, maxY: sh.y + sh.h } : contentBounds(boxes);
+    // What is written comes first: fitting the whole sheet would shrink a short note to half size on a narrow screen.
+    const content = contentBounds(boxes) ?? (sh ? { minX: sh.x, minY: sh.y, maxX: sh.x + sh.w, maxY: sh.y + sh.h } : null);
     if (!content) return;
     const f = fitWidthStart(content, v.clientWidth);
     setView({ zoom: f.zoom, left: f.x * f.zoom, top: f.y * f.zoom });

@@ -16,6 +16,7 @@ import { openJournal } from '../../store/journal';
 import { createOfficePage } from '../../store/office';
 import { useAddons } from '../../addons/store';
 import { openNewPage } from './shared';
+import { quickCaptureFlow } from './workspaceMenu';
 
 const STUDIO: { app: OfficeApp; starter: string; icon: IconName }[] = [
   { app: 'doc', starter: 'doc-blank', icon: 'edit' },
@@ -34,6 +35,8 @@ export function createItems(): MenuItem[] {
   const disabled = useFeatures.getState().disabled;
   const studioOn = useAddons.getState().enabled.includes('office');
   const items: MenuItem[] = [];
+  // First on purpose: jotting something down must not ask for a title, a folder or a template.
+  if (featureOn('canvas')) items.push({ label: 'Quick note', icon: 'edit', action: () => void quickCaptureFlow() });
   if (featureOn('canvas')) items.push({ label: 'Page', icon: 'pages', action: openNewPage });
   if (featureOn('cards')) {
     items.push({

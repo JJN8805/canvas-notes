@@ -9,6 +9,18 @@ export interface Release {
 
 export const CHANGELOG: Release[] = [
   {
+    version: '0.6.2',
+    date: '2026-12-11',
+    title: 'Easier to find your way around',
+    items: [
+      'Search (Ctrl+K) now finds any word inside your pages, shows where it found it, and forgives typos. The same box runs actions and can turn what you typed into a new page or a quick note.',
+      'Quick note is the first thing offered: on an empty library and at the top of the New menu. It asks only for the words and saves them to your Inbox.',
+      'Back and Forward arrows beside Library, so following a link never loses your place.',
+      'The library’s search box forgives typos too, and Search looks inside pages in every workspace.',
+      'On a phone: pages open at a readable size, Search is in a page’s ⋯ menu and near the top of More, “Commands” is now “All actions”, and the ⋯ menu no longer hides the page title.',
+    ],
+  },
+  {
     version: '0.6.1',
     date: '2026-12-06',
     title: 'Reminders on your computer',

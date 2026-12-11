@@ -1,3 +1,4 @@
+import { BackForward } from '../ui/BackForward';
 import { isJournalPage } from '../../lib/journal';
 import { openJournal } from '../../store/journal';
 import { addCardBox, createCard } from '../../store/cards';
@@ -313,6 +314,7 @@ function EditorHeader({ pageId, compact = false }: { pageId: string; compact?: b
         <span className="ed-back-lbl">{template ? 'Templates' : attendance ? 'Journal' : 'Library'}</span>
       </button>
       )}
+      {!compact && <BackForward />}
       {!compact && !template && <IconButton pageId={pageId} />}
       {!compact && (
       <input
@@ -457,9 +459,13 @@ function EditorHeader({ pageId, compact = false }: { pageId: string; compact?: b
               Focus mode
             </button>
           )}
+          <button className="btn ed-phoneonly" onClick={() => openNav('switcher')}>
+            <Icon name="search" size={16} />
+            Search
+          </button>
           <button className="btn ed-phoneonly" onClick={() => openNav('commands')}>
             <Icon name="command" size={16} />
-            Commands
+            All actions
           </button>
         </>
       )}

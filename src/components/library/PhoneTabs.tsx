@@ -38,12 +38,13 @@ export function PhoneTabs({ pages, groups, filter, more, setMore }: { pages: Pag
         <div className="phone-scrim" onPointerDown={(e) => e.target === e.currentTarget && setMore(false)}>
           <div className="phone-sheet" role="dialog" aria-label="All sections" onClick={(e) => (e.target as HTMLElement).closest('button') && setMore(false)}>
             <div className="sheet-grip" aria-hidden="true" />
+            {/* The sections (with Search near the top) come first; the full list of actions is for those who want it. */}
+            <Sidebar pages={pages} groups={groups} filter={filter} />
             <button className="sheet-cmd" onClick={() => openNav('commands')}>
               <Icon name="outline" size={18} />
-              <span>Commands</span>
+              <span>All actions</span>
               <small>graph view, tidy, theme, settings…</small>
             </button>
-            <Sidebar pages={pages} groups={groups} filter={filter} />
           </div>
         </div>
       )}
